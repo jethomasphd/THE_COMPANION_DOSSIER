@@ -1,38 +1,45 @@
 # Endor Protocol · print edition
 
-`Endor_Protocol_Print_Edition.docx` is the standalone Word manuscript of the piece,
-set for a 6 × 9 inch trim with no interior bleed (the same trim as *Using This Matter*).
-36 pages. The three book faces are embedded in the file.
+The story set as a plain, traditional piece of fiction for paper: a serif page,
+running prose, chapters, no apparatus. Two files carry the same words.
 
-## What is printed word for word
+| File | For | Page |
+| --- | --- | --- |
+| `Endor_Protocol_Print_Edition.docx` | a printer or a bound proof | 6 × 9 in, no interior bleed, 26 pages |
+| `Endor_Protocol_Reading_Copy_Letter.docx` | printing at home and handing to a reader | US Letter, larger type, 24 pages |
 
-The epigraph, the prologue, the eight chapters, the ten marginal notes, the turn,
-Alex's opening and her release, the coda, and the back matter. The build is checked
-against `../index.html`, `../js/gloss.js` and `../js/chamber.js`.
+The book faces (Crimson Pro, Cormorant Garamond) are embedded in both.
 
-## What had to be translated for paper
+## What is the authors' text
 
-| On the screen | On the page |
-| --- | --- |
-| the clock draining in the corner | a clock in the corner of every leaf of the account, 8:00 down to 0:00 |
-| notes that open at a touch | footnotes |
-| the name gate in Chapter III | a ruled line to write her name on |
-| the long held black | a black page |
-| the turn, one line at a time | one black page, read whole |
-| *Take the chair* | turning the leaf |
-| the live chamber | a screenplay in six movements |
-| the header that stays for the length of the room | the running head of the chamber's pages |
-| the recording light going dark | the running head changes on the next leaf |
+The epigraph, the prologue, the eight chapters, the closing words, the notes on
+the scripture and the author notes are given as they stand on the screen. The
+build is checked against `../index.html`, `../js/gloss.js` and `../js/chamber.js`.
 
-In the screenplay, Alex's opening and her last two lines are the authored ones.
-Her lines in between were written for this edition, inside the chamber's own
-instruction. The lines of the one in the chair are ruled and left empty.
+## What was written for paper
+
+- **The chamber.** On the screen the last room is a live conversation: the reader
+  takes the chair and Alex answers whatever is said to her. Here it is written out
+  as a scene, one such conversation, imagined. Alex's opening and her last two
+  lines are the ones the live room always uses. Her lines in between follow the
+  chamber's own instruction. Everything the old man says is invented for this
+  edition, and nothing is put in his mouth that the account has not already given.
+- **The note at the head of the chamber**, which tells the reader plainly that
+  online this part is live and the answers would be their own.
+- **The last lines of the turn.** On the screen they instruct a reader who is
+  about to type. On paper no one can answer, so those two lines are recast.
+- **A Note on the Text**, at the back.
+
+## What was left on the screen
+
+The draining clock, the plates, the held black, the name gate and the marginal
+notes that open at a touch. The scripture notes are gathered at the back instead.
 
 ## Rebuilding
 
 ```
-node render_art.js            # plates, clocks and sigil, struck from ../index.html
-node build_print_edition.js   # binds the manuscript, then runs finish_manuscript.py
+node render_art.js            # the title-page plate, struck from ../index.html
+node build_print_edition.js   # sets both files, then runs finish_manuscript.py
 ```
 
 Needs `docx` (npm), `playwright`, `python3`, and the fonts in `book/assets/fonts`.

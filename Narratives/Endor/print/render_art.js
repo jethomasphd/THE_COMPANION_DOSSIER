@@ -1,15 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════
    ENDOR PROTOCOL · print edition · art
 
-   Strikes the engraved plates, the clock faces and the sigil as PNGs
-   for the Word manuscript. The plates are read straight out of the
-   sprite in ../index.html, so the print edition and the live piece
-   can never drift apart: change a plate there, run this again.
+   Strikes the one piece of art the manuscript carries: the eclipsed
+   sun on the title page. It is read straight out of the sprite in
+   ../index.html, so the print edition and the live piece can never
+   drift apart: change the plate there, run this again.
 
    Two changes are made for paper, and only two. The parchment fill
    becomes white, because the page is the paper now. The ink goes to
    a true near-black, because a press prints black better than brown.
-   Gilt and rubric are left exactly as they were struck.
+   The gilt is left exactly as it was struck.
 
    Run:   node render_art.js
    Needs: playwright (already present wherever the site is built)
@@ -49,54 +49,11 @@ function readPlates() {
   return plates;
 }
 
-// The clock on the wall. Eight minutes points the hand straight up and it
-// sweeps as the time drains, the same arithmetic the live piece uses.
-function clockSvg(minutes) {
-  const deg = (8 - minutes) / 8 * 360;
-  return (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
-    '<circle cx="50" cy="50" r="38" fill="none" stroke="' + INK + '" stroke-width="2"/>' +
-    '<line x1="50" y1="14" x2="50" y2="19" stroke="' + INK + '" stroke-width="1.4"/>' +
-    '<line x1="86" y1="50" x2="81" y2="50" stroke="' + INK + '" stroke-width="1.4"/>' +
-    '<line x1="50" y1="86" x2="50" y2="81" stroke="' + INK + '" stroke-width="1.4"/>' +
-    '<line x1="14" y1="50" x2="19" y2="50" stroke="' + INK + '" stroke-width="1.4"/>' +
-    '<line x1="50" y1="50" x2="50" y2="17" stroke="#7a1f1f" stroke-width="3" stroke-linecap="round"' +
-    ' transform="rotate(' + deg.toFixed(2) + ' 50 50)"/>' +
-    '<circle cx="50" cy="50" r="2.4" fill="#7a1f1f"/>' +
-    '</svg>'
-  );
-}
-
-// The sigil of the piece. Drawn rather than typed, because the middle
-// device is in none of the three book faces and a press should never be
-// left to choose a substitute.
-function sigilSvg(color) {
-  function loz(cx, r) {
-    return 'M' + cx + ' ' + (30 - r) + ' L' + (cx + r * 0.72) + ' 30 L' + cx + ' ' + (30 + r) +
-           ' L' + (cx - r * 0.72) + ' 30 Z';
-  }
-  return (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 60">' +
-    '<g fill="none" stroke="' + color + '" stroke-width="2.6" stroke-linejoin="round">' +
-    '<path d="' + loz(40, 15) + '"/><path d="' + loz(140, 15) + '"/>' +
-    '<path d="' + loz(90, 21) + '"/></g>' +
-    '<path d="' + loz(90, 9) + '" fill="' + color + '"/>' +
-    '</svg>'
-  );
-}
-
 (async function main() {
   fs.mkdirSync(OUT, { recursive: true });
-  const jobs = [];
   const plates = readPlates();
-  Object.keys(plates).forEach(function (id) {
-    jobs.push({ name: id + '.png', svg: plates[id], w: PX, h: PX });
-  });
-  [8, 7, 5, 4, 3, 2, 1, 0].forEach(function (min) {
-    jobs.push({ name: 'clock-' + min + '.png', svg: clockSvg(min), w: 400, h: 400 });
-  });
-  jobs.push({ name: 'sigil.png', svg: sigilSvg(INK), w: 720, h: 240 });
-  jobs.push({ name: 'sigil-light.png', svg: sigilSvg('#ffffff'), w: 720, h: 240 });
+  if (!plates['plate-front']) throw new Error('The frontispiece was not found in index.html');
+  const jobs = [{ name: 'plate-front.png', svg: plates['plate-front'], w: PX, h: PX }];
 
   const browser = await chromium.launch();
   const page = await browser.newPage({ deviceScaleFactor: 1 });
@@ -111,5 +68,4 @@ function sigilSvg(color) {
     console.log('struck  ' + job.name);
   }
   await browser.close();
-  console.log(jobs.length + ' pieces of art in ' + OUT);
 })().catch(function (e) { console.error(e); process.exit(1); });
