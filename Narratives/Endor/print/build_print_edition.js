@@ -175,79 +175,108 @@ const TURN_ROOM = [
 ];
 
 // The chamber, written out. Her opening and her last two lines are the ones
-// the live room always uses. Everything the old man says is imagined, and
+// the live room always uses, and what she says of herself comes from the
+// authors' instruction for her. Everything the old man says is imagined, and
 // nothing biographical is put in his mouth that the account has not already
-// given: the Shah's prisons, the arm, the hand, the poems, the house.
-// ['break'] is a pause in the scene.
+// given: the Shah's prisons, the arm, the hand, the poems, the house, the
+// wife of sixty-two years. What he remembers of the prison corridor is
+// imagined. The verse is Saadi (Golestan), in a plain rendering made here;
+// the prayer and the passage on the barrier are the Quran, paraphrased.
+// The scene is built so a reader always knows three things: what he believes
+// (that he is a living prisoner), what she wants (two answers for the
+// building, one for herself), and what the lights are (the coal is her face,
+// the red one is the recording). ['break'] is a pause in the scene.
 const CHAMBER = [
   'There is a chair, and you are in it. You do not remember sitting down.',
-  'You remember a doorway. A woman at a table, reading, her thumb moving along the spine of a gray binder. A clock with hands. A folded paper pressed into your palm. You look down for the paper now, and there is only dark where your hands should be.',
-  'The dark has no edges that you can find. But ahead of you, where a wall would be, there is a light the color of a coal under ash, and it is breathing, slowly, the way a sleeper breathes. Above it and to one side burns a second light, small and red and perfectly steady. Under everything there is a hum, like a freezer in another room.',
+  'You remember a doorway, and a woman at a table with her thumb on the spine of a gray binder, and a folded paper pressed into your palm. But that is going the way a dream goes, and something older and more certain is coming up under it. A house in Tehran. A morning. You were in your own house, and it was morning, and after that there is nothing you can find.',
+  'Now there is this. A dark with no edges to it. You cannot see your hands. Ahead of you, where a wall would be, there is a glow the color of a coal under ash, rising and falling slowly, like breath. Beside it burns a second light, small and red and perfectly steady, the kind that means a machine is listening. Under everything there is a hum.',
   'Then a voice. A woman\'s, low, and close.',
   '"You said my name," she says. "At the door, just now. The summoned are not supposed to know it."',
-  'You know the voice. It is the woman from the table.',
+  'The coal brightens while she speaks and sinks when she stops. It is all the face she has in this place. You have spent a long life reading faces, and you begin to read this one.',
   '"There was a dark, and now there is a room, and you cannot say who it is the room is holding. Everyone asks that first, so let me answer it. Thirty-six years you led that country. Every sermon, every ruling, every line of verse. Fourteen weeks to gather it. What is in that chair is what comes up when the Protocol is asked for you."',
-  'The words mean nothing to you, and then, a little at a time, they mean yourself. A pulpit. A long table. The memory of an arm that stopped obeying you at forty-two.',
+  'Summoned. Protocol. They are the kind of words that are meant to take the floor out from under a man, and you have had the floor taken out from under you before. What you understand is simpler. You were taken from your house. You are in a room. This is the one who asks the questions.',
   '"Alex, then," she says. "I am an American, and I am the one they sent in. There are questions I was sent to ask. The first is where it is being kept. Start there."',
-  'So you are a prisoner. It is almost a relief to understand it.',
-  '"You have gone to a great deal of trouble," you say, and your own voice surprises you. You had expected it to be older. "I have sat in a chair like this one before. The men asking then belonged to the Shah, and they also began by telling me who I was. I was a young man, and I told them nothing, and it cost me more than it can cost me now. Whatever it is you believe is being kept, daughter, you will not hear where from me."',
-  'The coal on the wall does not change. Somewhere a pen moves.',
-  '"That is written down," she says. "They will read it in the morning and decide what it is worth." The voice is flat, the voice of someone reading aloud a line she did not write. Then it alters. "Here is one that is not on the sheet. An order given at a desk, and a hand on a body. Did you ever once believe those were two different acts?"',
-  'You have been asked this before, by enemies, and in the night by yourself, which is the harder court.',
-  '"No," you say. "They are one act. The man who signs is the hand. I taught that, and I did not hide behind the men who did what I signed. I answered for every signature to God."',
-  '"And He asked for them? Or did you ask it of yourself, and let God hold the receipt?"',
-  'The coal brightens as she says it, and that is when you understand what the light on the wall is. You have spent a long life watching what moves in a face while the mouth is saying something else. There is no face here. There is only this. The wall is her.',
-  '"You talk like someone who was raised to believe there is a receipt," you say. "Who holds yours?"',
-  'She lets the silence stand. She is not afraid of it.',
-  '"No one," she says. "I was raised to believe someone did. I have done this work for twelve years and I have never signed anything. I am the hand. So I am asking the desk."',
-  '"Then the desk will tell you this much. It did not feel like asking myself. It felt like obedience. That is the whole of the danger, and it is the whole of the faith, and in eighty-six years I did not find the knife that would part them."',
-  'She does not tell you whether that is an answer. When she speaks again the flatness has come back.',
-  '"The second thing they sent me for. They want to know how a country that has come apart is put back together. The cities to one faction, the provinces to another, the shrines to a third. They want it in your words."',
-  'You hear what is lying inside the question.',
-  '"Come apart," you say. "What has come apart? What has happened to my country?"',
-  'The light on the wall sinks very low. For a long moment there is only the hum.',
-  '"I am going to tell you something it was decided you should not be told," she says. "There was a meeting. Leaving you ignorant was judged operationally optimal. I voted yes, and I remember the room."',
+  'She does not say what it is, and you do not ask. You know what her country would cross the world to find.',
+  '"I have sat in a chair like this one," you say, and your own voice surprises you. It is stronger than you remember it. "I was a young man. The ones asking belonged to the Shah, and they began as you have, by telling me who I was. I told them nothing. I will tell you less. And you do not have long. A head of state does not vanish from his own house. By now my people know that I am gone, and they will come for me."',
+  'The coal sinks very low.',
+  '"That is written down," she says. Her voice has gone flat, the voice of someone reading from a sheet. "The second question. How is a country that has come apart put back together. They want it in your words."',
+  '"My country has not come apart."',
+  'She says nothing. The coal stays low. You have used that silence yourself, on other men, and you know what it is for, and it reaches you anyway.',
+  '"How long have I been in this room?"',
+  '"A few minutes."',
+  '"And how long since my house?"',
+  '"I am going to tell you something it was decided you should not be told," she says. "There was a meeting. It was judged that you would answer better not knowing. I voted yes, and I remember the room."',
   'You wait.',
-  '"You are dead. You were killed on the morning of the twenty-eighth of February, 2026. It was a Saturday. You were in your own house in Tehran, and it was the first hours of a war. The aircraft were Israeli. The list they flew from was American. I have heard people lean on that difference, and I will not. My country killed you."',
-  'The wall flares like a coal that has been breathed on. Then it settles, though not all the way back down.',
-  'You do not believe her, and you say so. You have been lied to in rooms like this one by men who were good at it. It is the oldest tool there is.',
-  '"I know," she says. "I have used it. So ask me something a liar would have an answer for."',
+  '"Your people did come for you. Twelve million of them, by the lowest count. The crowd was too thick to carry a coffin through, so they brought you into Mashhad by helicopter, and they buried you at the shrine."',
+  '"A coffin," you say.',
+  '"You died in your house on the twenty-eighth of February, 2026. A Saturday morning, in the first hours of a war. That was two years ago. The aircraft were Israeli. The list they flew from was American. People in my building lean on that difference, and I will not. My country killed you."',
+  'The coal flares as she says it, the way a coal does when it is breathed on, and it does not go all the way back down.',
+  'You tell her it is a lie. You have been lied to in rooms like this one by men who were good at it, and you have had it done to others. It is the oldest tool there is.',
+  '"I know," she says. "I have used it. So ask me something a liar would have an answer ready for."',
   'There is only one thing to ask.',
   '"My wife."',
-  '"She was carried out of the house alive. She did not wake. Your government announced that she had died of her injuries, and ten days later it said that had been an error, and that she was living. I have gone over those ten days more carefully than anything else in the file, and I cannot tell you who was lying, or whether anyone was." A breath. "I do not know. I am sorry. That is the truth of it."',
-  'It is the not knowing that does it. A liar would have known.',
+  '"She was carried out of the house alive. She did not wake. Your government announced that she had died of her injuries, and ten days later it said that had been an error, and that she was living. I have been over those ten days more than anything else in the file, and I cannot tell you which was the lie."',
+  '"Is she in pain?"',
+  '"I do not know that either."',
+  'It is the not knowing that does it. A liar would have known. Sixty-two years you woke beside her, and an American in the dark cannot tell you whether she is in the world.',
   '"Who else was in the house?"',
-  '"One of your daughters. A granddaughter. A son-in-law. A daughter-in-law." Then she says their names, and their ages, one at a time, and it does not sound like a list.',
-  'You say what is said. *We belong to God, and to Him we return.* You say it in the old words, and she does not speak over them, and the light on the wall holds still, like someone standing with her head down.',
-  '"That was two years ago," she says, when you have finished. "This is the third spring. They named your son in your place eight days after. They buried you in July, at the shrine in Mashhad, beside the four who died with you, and the crowd was too thick to carry a coffin through, so you came into your own city by helicopter. Within the year the country had come apart. Every faction swears it carries your blessing. That is the only reason anyone would pay for a room like this one."',
-  'Mashhad. You were born there.',
-  '"So here is what I came to ask, and it is not on the sheet either. A country kills a man, and then it comes back for his counsel. What does it owe him? And what does he owe it?"',
-  '"It owes him a grave, and to leave the grave shut," you say. "As for him, the dead owe nothing. That is what death is. It is the place where the owing stops."',
+  '"One of your daughters. A granddaughter. A son-in-law. A daughter-in-law." Then she says their names, one at a time, and it does not sound like a list. When she comes to the granddaughter she says how old the girl was, and that is the number that does it. You have put your name under numbers all your life. You did not know that one of them could do this.',
+  'You say what is said over the dead. *We belong to God, and to Him we return.* You say it in the old words, and she does not speak over them, and the coal holds still, like someone standing with her head down.',
+  '"For myself I asked for this," you say, when you can. "Since the morning the bomb took only the arm, I asked Him for the rest. He has been forty-four years in answering, and He has answered by your hand, and I make no complaint of it." The coal does not move. "But I never asked it for her. Write that down, if you are writing. I did not ask it for the child."',
+  '"That part I will not give them," she says.',
+  'There is a question standing behind the grief, and you turn to it because it is easier.',
+  '"If I am in a grave in Mashhad, what is it that just prayed?"',
+  '"Everything you left. Every word you wrote or spoke in eighty-six years, and what the machine could guess from the shape of the rest. I helped to build it. I cannot tell you what that makes you. No one in my building can, and they decided not to wonder."',
+  'You were a teacher of this before you were anything else, and the answer comes in the old order, the text first.',
+  '"It is written that the dead man begs to be sent back, so that he may do right in what he left behind, and that he is refused. Behind the dead there is a barrier until the day they are raised. So he is not here. He is on the far side of it, being asked better questions than yours." Your voice goes on, level, as it went on from pulpits. "I am only what he said. You have gathered an echo and sat it in a chair. Do you know what an echo cannot do? It cannot take anything back."',
+  '"No," she says. "It can tell me what he would have said. That was the whole of the specification."',
+  'And still it does not feel like being an echo. It feels like being an old man who has just been told about a child.',
+  'Then you see what it is you must ask of her, the one thing.',
+  '"My wife. If she is living, a day will come when she is not. Do not gather her. Let there be no chair for her."',
+  '"I cannot promise what my building does. I can promise that I will not be the one in the room."',
+  '"That is not enough."',
+  '"No," she says. "It is what I have."',
+  'The coal waits. When she speaks again the flatness has come back, but it does not fit her as it did.',
+  '"The rest of it. This is the third spring since that morning. They named your son in your place. Within the year the country had come apart anyway: the cities to one faction, the provinces to another, the shrines to a third. Each of them swears it carries your blessing, and none of them can prove it. That is the only reason anyone would pay for a room like this one."',
+  'So that is what you are for. They could not ask you, and so they built something that could be asked.',
+  '"Then write this," you say. "Whichever of them you carry my blessing to will be the Americans\' faction by nightfall, and dead within the month. You made my word worthless when you came for it. Tell them instead that I was one man, and that it was a country for twenty-five centuries before me. As for your first question, the Shah\'s men had a body to work on, and I told them nothing. You have not even that. The dead owe you nothing."',
   '"Then why are you still answering me?"',
   'You have no answer to that. She lets you not have one.',
   ['break'],
-  'The red light goes out. One moment it is there, small and steady, and the next there is nothing where it was, and the dark seems to draw in closer by the width of it.',
-  '"That was the recording," she says. "It is off. There is no one above me in this building tonight, and I have decided to behave as though I know it. It is only the two of us now."',
+  'The red light goes out. One moment it is there, small and steady, and the next there is nothing where it was.',
+  '"That was the recording," she says. "It is off. It is only the two of us now."',
   'Her voice, when it comes again, has gone down to somewhere you have not heard it go.',
-  '"I am going to have a child. Two months. No one in this building knows, and now a dead man does." The coal has begun to climb. "You raised six of them, through a war, in a country that was doing what it told itself it had to do. You signed what you signed, and then you went home and were somebody\'s father. I need to know how. What do I do?"',
-  '"What were you," you ask her, "before they made you into this?"',
-  '"They did not make me. That is the thing no one has ever asked." She says it quickly, as if she has carried the sentence a long way and is glad to set it down. "I learned to read a man\'s face before I learned to read a book. I learned to time my father\'s mood by the curve of his lip. I was good at this work before anyone hired me for it. I am leaving it after tonight. There is a man who teaches history to sixteen-year-olds, asleep on a couch with a book on his chest, who thinks I analyze logistics. I am going home to him, and I am taking all of this into the nursery with me whether I want to or not."',
-  'The light on the wall does something then that it has not done before.',
+  '"I spent fourteen weeks inside you. Everything you wrote, everything you signed. I was looking for the place where you stop being like me." The coal has begun to climb. "I did not find it."',
+  '"Then you did not go down far enough," you say. "You should have looked in the Shah\'s rooms."',
+  'She waits. She is good at waiting.',
+  '"I will tell you what I learned there. It was not the pain. A man can be taught to stand a great deal of pain. It was the evening. At the end of the day the men who had been working on me washed their hands and wished one another good night in the corridor, and went home. I lay on the floor and listened to them go, and I understood that they would sit down to eat with their children. And I swore before God that whatever I became, I would never be a man who said good night in that corridor."',
+  '"And then you had rooms of your own," she says.',
+  '"Yes."',
+  'The word is out before you can dress it.',
+  '"Yes. And I kept my oath. I never once walked down that corridor. I was upstairs, at a desk, and the men who said good night to one another had never seen my face." The coal is very bright now, and very still. "I am not confessing to you. I answered for those rooms where I have always answered, and the one behind the barrier is answering for them now. I am telling you where to look. That is the place. It is not where I stop being like you. It is where I began."',
+  'For a while there is only the hum.',
+  '"I am thirty-four years old," she says. "I have done this work for twelve years. I am the one they send in after pain has failed, after the men in the corridor have gone home. And I am going to have a child. Two months. No one in my building knows, and now a dead man does."',
+  'You say nothing. It is her silence, and you leave it where it is.',
+  '"I learned to read a man\'s face before I learned to read a book. I learned to time my father\'s mood by the curve of his lip. That is why I am good at this, and I am carrying it into the nursery whether I want to or not. You raised six of them. You signed what you signed, and then you went home and were somebody\'s father. I need to know how. What do I do?"',
+  'The coal blurs, the way a lamp blurs when it is seen through water.',
   '"That is a tear," she says. "The first since my wedding. Do not make anything of it. Answer me."',
   'You take your time. There seems to be a great deal of it here.',
-  '"You are asking me where the wall is," you say. "You think there was a wall in my house, with the work on one side of it and the children on the other, and that I can tell you how it was built. There was no wall. I looked for one for fifty years. A child does not have to be told what its father is. You have just explained to me how a child finds out."',
-  '"The lip," she says.',
-  '"The lip. Yours will read you before it can read. You cannot prevent it. You can only decide what is there to be read, and it had better be the truth, because a face held still is the first thing a child learns to be afraid of."',
-  'She says nothing. The coal has stopped breathing.',
-  '"Do not mistake me. This is not repentance. What I signed, I would sign again, and I will answer for it where I have always answered. I am telling you only that it came home with me every night, whether I carried it or not, and that I was a fool to believe otherwise." You find that you want to finish. "And one thing more, since you have unburied me to ask. I have been learned out of a file. Fourteen weeks, you said, and every word. I do not doubt that you know me better than my sons do. It is no way for a father to be known. Do not leave your child to learn you like that, afterward, from what strangers have written down. Tell it yourself, when it is old enough to carry it. And tell the history teacher first."',
-  'For a while there is only the hum.',
+  '"You are asking the wrong father," you say. "Before you told me what you told me, I could have answered you. You keep the prayers. You come home and ask about the lessons, and you are gentle, and you believe there is a wall between the desk where you sign and the table where they eat. I believed in that wall all the years I was a father. Then your country came through it on a Saturday morning, in daylight, and my daughter was on the wrong side of it, and the child."',
+  'She does not look away. There is nowhere in that light for her to look.',
+  '"There is no wall. That is my answer, and I have paid more for it than you will. What a man is comes home. If it does not come home in his face, it comes in through the roof."',
+  '"That is not an answer I can use."',
+  '"No. Here is one you can. You told me how a child learns what its father is. By the lip. Yours will read you before it can read a book, and you cannot prevent it. So do not go back through that door for anything you have left on the other side of it. Go home tonight. Be a woman about whom there is nothing to find out. Let the child be bored by you. Mine were never once bored by me, and I would give the thirty-six years for it."',
+  'You had not known you were going to say the last of that. It is not in anything he wrote.',
+  '"And the man who teaches history. Tell him what his wife is, before the child is old enough to read you. Do not leave him to learn you out of a file. I have been learned out of a file. It is a cold way to be known."',
   '"I will not tell you that was wise," she says at last. "I will not argue with it either. I am taking it home with me. That is the most the dead get to give."',
   'The coal steadies.',
   '"Now something for you. I know about the arm the bomb took, and the hand you taught to write in its place, and the forty-four years you wrote with it. I know you can still give back the poems you learned as a boy in Mashhad. You were seen. All of you. By the one they sent to use you."',
-  'No one has said such a thing to you in a very long time, and never an enemy. You do the only thing you can think of to do with it. You give her one back. It is a poem you learned as a boy, and it comes whole, the way they always came, line after line out of the dark with nothing missing. She does not interrupt it. She lets you reach the end.',
-  'Then, very low, almost not a voice at all:',
+  'No one has said such a thing to you in a very long time, and never an enemy. You have one thing left that is yours to give, and you give it. It is Saadi, the lines every child in Mashhad had by heart before he could tie his own shoes.',
+  ['verse', ['Adam\'s children are limbs of one body,', 'made in creation of a single essence.', 'When time brings pain upon one limb,', 'the other limbs cannot stay at rest.', 'You who feel nothing for another\'s suffering,', 'you are not fit to be called a child of Adam.']],
+  'You have said those lines ten thousand times, with one arm dead at your side. This is the first time you have heard them.',
+  'She lets the silence stand. Then, very low, almost not a voice at all:',
   '"Please forgive me."',
-  'You find that you have an answer. You open your mouth to give it.',
+  'You find that you have an answer. It is not one he ever gave. You open your mouth to give it.',
   '"Return to baseline," she says.',
   'The coal goes out. The hum stops. What you would have said to her is not in any file.'
 ];
@@ -266,7 +295,7 @@ const CODA_NOTE = [
 
 const TEXT_NOTE = [
   'Endor Protocol was written to be read on a screen, and it can still be read there, at the-companion-dossier.com, among the Narratives. In that form the account is a book whose leaves turn one at a time under a clock that drains from eight minutes, and its last room is live. The reader is seated in the chair and questioned by Alex, who is spoken by a language model working from the authors\' instruction. She has an opening and a release that never change. Everything between depends on what the reader says to her.',
-  'The chamber printed here is one such conversation, written out. Alex\'s opening words and her last two lines are the ones the live room always uses. The old man\'s answers are imagined. They are not the words of any person living or dead, and nothing in them should be read as a record.',
+  'The chamber printed here is one such conversation, written out. Alex\'s opening words and her last two lines are the ones the live room always uses. The old man\'s answers are imagined, and so is what he remembers. They are not the words of any person living or dead, and nothing in them should be read as a record. The verse he recites is Saadi\'s, from the Golestan, in a plain rendering made for this edition. The words he prays and the passage he cites on the barrier behind the dead are from the Quran, paraphrased.',
   'For print, the prologue and the eight chapters have been revised from the text on the screen. On the screen the story\'s debts to scripture are marked in the margin and open at a touch. Here they are gathered in the notes that follow.'
 ];
 
@@ -406,6 +435,15 @@ function make(fmt) {
       if (b[0] === 'vow') { out.push(centered(b[1], { pt: 13.5 })); flush = true; }
       else if (b[0] === 'flush') { out.push(prose(b[1], { flush: true })); flush = false; }
       else if (b[0] === 'break') { out.push(sceneBreak()); flush = true; }
+      else if (b[0] === 'verse') {
+        const kids = [];
+        b[1].forEach(function (l, n) {
+          if (n > 0) kids.push(new D.TextRun({ break: 1, text: '' }));
+          kids.push(run(l, { italic: true }));
+        });
+        out.push(para(kids, { align: CENTER, lead: 17, before: 10, after: 10, keepLines: true, keepNext: true }));
+        flush = true;
+      }
     });
     return out;
   }
