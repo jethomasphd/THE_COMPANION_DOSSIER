@@ -5,8 +5,8 @@ running prose, chapters, no apparatus. Two files carry the same words.
 
 | File | For | Page |
 | --- | --- | --- |
-| `Endor_Protocol_Print_Edition.docx` | a printer or a bound proof | 6 × 9 in, no interior bleed, 27 pages |
-| `Endor_Protocol_Reading_Copy_Letter.docx` | printing at home and handing to a reader | US Letter, larger type, 25 pages |
+| `Endor_Protocol_Print_Edition.docx` | a printer or a bound proof | 6 × 9 in, no interior bleed, 29 pages |
+| `Endor_Protocol_Reading_Copy_Letter.docx` | printing at home and handing to a reader | US Letter, larger type, 27 pages |
 
 The book faces (Crimson Pro, Cormorant Garamond) are embedded in both.
 
@@ -40,7 +40,11 @@ live piece is untouched. The changes:
   as a scene, one such conversation, imagined. Alex's opening and her last two
   lines are the ones the live room always uses. Her lines in between follow the
   chamber's own instruction. Everything the old man says is invented for this
-  edition, and nothing is put in his mouth that the account has not already given.
+  edition. The facts he stands on are the account's (the Shah's prisons, the arm,
+  the hand, the poems, the house, the wife of sixty-two years). What he remembers
+  of the prison corridor is imagined. The verse he recites is Saadi, from the
+  Golestan, in a plain rendering made here; the prayer and the passage on the
+  barrier behind the dead are the Quran (2:156 and 23:99-100), paraphrased.
 - **The second leaf of the turn**, which tells the reader that online they would
   answer her themselves, and that on paper their answers have been made the way
   the Protocol makes anything. It replaces an explanatory note, so the story does
