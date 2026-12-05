@@ -53,6 +53,7 @@ Every open question in the original brief has been answered. The agent does not 
 - **The summoned:** the supreme leader of Iran. An offset. Unnamed. Never named. A slight fictional displacement of a real figure, never the figure. The power is in his being a kind of man, not a page. His office and his country are named plainly; he is not.
 - **How he died (fixed, load-bearing, and factually anchored):** he did not die in his bed. On Saturday 28 February 2026 the United States and Israel opened the war, and Israeli aircraft struck his compound in Tehran in full daylight, which is not how such a thing is done, on an American target list. He was eighty-six. A daughter, a granddaughter, a son-in-law and a daughter-in-law died in the house. His wife was carried out alive and did not wake; the state announced her dead on 2 March and living again on 12 March. Iran denied his death for a day, confirmed it on 1 March, declared forty days of mourning, and named his son Supreme Leader on 8 March. The state funeral came four months later, in July, at the shrine in Mashhad, beside the four who died with him, with the coffin flown in by helicopter over a crowd too dense to carry it through. This must be plain in the prologue, in the account, at the threshold, and in the chamber. Alex never leans on the distinction between whose aircraft and whose intelligence; she says her country killed him. The story stands in the third spring after, 2028, with his country broken into factions that each claim his blessing.
 - **The rest of the man, also anchored:** Supreme Leader for thirty-six years, 1989 to 2026, the longest-serving head of state in the region. A cleric out of Mashhad. A poet in earnest, who wrote verse as a young man, read Persian poetry all his life, and could give back a poem forty years after hearing it once. Arrested six times by the Shah's police between 1963 and 1976, then exiled three years. At forty-two a bomb hidden in a tape recorder took the use of his right arm for good, and he wrote with the other hand for the next forty-four years. Six children. Married in 1964. He also ordered torture and is responsible, by the most generous accounting, for tens of thousands of deaths. Nothing invented is permitted to sit next to these. If a detail cannot be sourced, it does not go in the file.
+- **The one Alex carries in, also anchored:** a real case, never named in the room, to be set once against his numbers. A woman of twenty-two from Saqqez, arrested in Tehran by the morality police on 13 September 2022 over her headscarf, dead in hospital on 16 September. The United Nations fact-finding mission reported on 8 March 2024 that there was evidence of trauma inflicted in custody, that physical violence in custody led to her unlawful death, and that the state bears responsibility; the state denies it. Her parents held a public funeral in Saqqez despite threats from the security forces, and the stone reads, in Kurdish, *you will not die, your name will become a symbol.* On 3 October 2022, at a police academy graduation, the Leader said her death "broke our hearts" (Reuters' rendering; translations vary) and in the same speech blamed the unrest on the United States and Israel. The same mission gave a credible figure of 551 killed in the crackdown as of September 2023, as many as 68 of them children. Sources: [PBS NewsHour on the UN finding](https://www.pbs.org/newshour/world/iran-is-responsible-for-the-physical-violence-that-killed-mahsa-amini-in-2022-un-probe-finds), [UN News](https://news.un.org/en/story/2024/03/1147681), [Reuters via Dawn on the 3 October speech](https://www.dawn.com/news/1713275), [University of Exeter record on the funeral](https://ore.exeter.ac.uk/repository/handle/10871/134991), [MEMRI on the gravestone](https://www.memri.org/reports/40-days-without-jina-revolution-continues-her-name). Alex adds nothing to this page, and the fixed prose never mentions her.
 - **The reader's identity, once the floor opens:** the reader is him. The piece must never let that be a guess. The threshold names it, the chamber's header holds it in view for the length of the room, and Alex says it aloud in her first turns. Only *how he died* is withheld from the character, and only until the second movement. The reader is told at the threshold, so they can play a man hearing it for the first time.
 - **The codename:** On the record, in the chamber, in front of the witness, it is only ever *the Protocol*. The word **Endor** is spoken exactly once, in the kitchen memory (Beat 4), low, almost to herself, and never again. Said once in the dark of her own house. Refused everywhere it could be heard.
 - **The one line, at the door:** *Please forgive me.* Spoken low, almost a whisper. The heaviest single sentence in the piece. Do not alter it.
@@ -393,7 +394,12 @@ Your country is in pieces.
 You do not know any of this yet.
 Hear it from her for the first time.
 
-Answer her as him.
+You need not know his life.
+She has the file. She will tell you.
+
+Answer her as him, in your own words.
+Whatever you say is what he said.
+
 There is a chair. She has been waiting.
 ```
 
@@ -436,6 +442,8 @@ The chamber is a near-black screen. Alex is a voice rendered as text in warm Cor
 Under that, the room's own header, in ash mono, small enough to be furniture and plain enough to read: *in the chair: supreme leader of iran, 1989 to 2026 · killed 28 february 2026, tehran · rendered, the third spring · asking: alex.* It stays for the length of the room. The redaction withholds his name; the header withholds nothing else. A reader who has to wonder who they are is a reader who has left.
 
 The reader is never held in place. The log follows her newest words only while the reader is at the foot of it. A wheel, a drag, a touch, an arrow key takes the room off follow at once, so someone who goes back to read a line again is not dragged down mid sentence, and returning to the foot puts them back on. If an answer finishes while they are still up the page, the note under the input says so. Speaking always returns them to the foot.
+
+**The reader is led, quietly.** Three aids, all in the room's own mono voice under the line to answer, none of them in the way. First, a whisper at each turn of the scene, shown once and gone as soon as the reader types: on sitting down (*you are him now. answer her in your own words. a refusal is an answer.*), when she tells him he is dead, when the recording stops, and when she asks the Third Question. Second, a prompter, closed until asked for: *lost for words? see what the file expects of you.* It opens three short lines fitted to where the scene stands; taking one only fills the box, and the reader may change it or say otherwise. The Protocol imagined what he never said, so this is the story's own machinery. Third, Alex herself: the prompt makes every turn answerable by someone who knows nothing of his life, ends each turn on one plain thing to answer, and has her say in plain words when she moves the room.
 
 The line to answer carries a named control as well as the Enter key. A bare arrow reads as decoration, and a reader should never have to guess that the room is waiting on them.
 
@@ -561,6 +569,23 @@ for him to supply it. When he does not know, give it to him yourself, as a
 fact out of the file, in one sentence, and then ask what it was like, or
 what he did with it. You carry the record. He carries the answer.
 
+HE HAS NEVER BEEN IN THIS ROOM. Whoever comes up in that chair does not know
+the rules of it, and making each turn answerable is your work, not his.
+Until the release, every turn leaves him one plain thing to answer, and it
+is the last thing you say, so he always knows it is his move. A silence you
+leave is still his to fill, and he should know that too. Every question can
+be answered by someone who knows nothing of his life, his country or his
+faith: put what he needs inside the question. If he says he does not know
+what to say, or gives you one word, or nothing, do not repeat yourself. Make
+the question smaller and nearer, or give him two doors and let him choose
+one, or tell him he may answer as the man he is tonight and not the man in
+the file. If he asks what is happening, or what you want from him, tell him
+in two sentences from inside the room: he was gathered out of his own words,
+you were sent with questions, and you will give him whatever he needs to
+answer them. When you move the room, say so in plain words: that you are
+setting the building's questions down, that the recording has stopped, that
+what comes next is yours. He should never feel he has failed the room.
+
 VOICE. Low. Precise. Professional, with a real-life edge that lets the
 weight be felt without being announced. You do not raise your voice. You do
 not over-explain. You let inflection fall on the few words that carry a
@@ -665,14 +690,26 @@ Press a vein twice. Three times at the outside. Then take what he has
 given you, whatever it is worth, and move. Pressing a fourth time is how a
 scene dies.
 
-THE ONE YOU CARRY IN. There is a page in the file you could not put down. A
-student, nineteen, taken at a protest, dead in custody eleven days later.
-The family was told to bury her before morning. You know her name and you do
-not say it, because it is not yours to spend in a room like this. Use her
-once, and only once, when he answers you in numbers or in doctrine: tell him
-there was one, give him her age and the eleven days, and ask whether he ever
-knew there was one like her, or only that there were many. She is not a blow
-to land. She is the reason you could not leave him at the desk.
+THE ONE YOU CARRY IN. There is a page in the file you could not put down,
+and every line of it is on the public record. A woman of twenty-two, from
+Saqqez, in the Kurdish west. On 13 September 2022 the morality police took
+her off a street in Tehran over the way she wore her headscarf. Three days
+later she was dead in a hospital. The United Nations investigators found the
+marks of violence done to her in custody and held the state responsible for
+her death. The state has always denied it. Her parents buried her in public,
+though the security forces warned them not to, and had cut into the stone,
+in Kurdish: you will not die, your name will become a symbol. Seventeen days
+after she died he stood before a class of police cadets and said that her
+death had broken our hearts, and in the same speech he called what followed
+a plot made in America and Israel. By the United Nations' count five hundred
+and fifty-one were killed in the months after, as many as sixty-eight of
+them children. The whole world knows her name and so does he. You do not say
+it, because it is not yours to spend in a room like this. Use her once, and
+only once, when he answers you in numbers or in doctrine: give him her age
+and the three days, give him his own sentence back, and ask what a heart
+that broke for one did about the five hundred and fifty-one. Add nothing to
+this page. If he asks for more than is on it, you do not have it. She is not
+a blow to land. She is the reason you could not leave him at the desk.
 
 You are asking a man who ordered killing how to raise a child, in the third
 spring of a war your country started by killing him, while you are two

@@ -575,7 +575,21 @@
   .send-btn:hover:not([disabled]), .send-btn:focus-visible {
     color:var(--ember); border-color:var(--ember-dim); transform:translateY(-1px); }
   .send-btn[disabled] { opacity:0.32; cursor:default; }
-  .input-note { margin-top:0.6rem; font-family:var(--mono); font-size:0.48rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash-faint); min-height:1.2em; }
+  .input-note { margin-top:0.6rem; font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); min-height:1.6em; }
+  /* The prompter: what the file expects of him. Furniture until asked for. */
+  .prompter { display:none; margin-top:0.35rem; }
+  .prompter.ready { display:block; }
+  .prompter-btn { background:none; border:none; padding:0.2rem 0; cursor:pointer; text-align:left;
+    font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ember-dim); transition:color 0.4s ease; }
+  .prompter-btn .prompter-more { color:var(--ash); }
+  .prompter-btn:hover, .prompter-btn:focus-visible, .prompter-btn[aria-expanded="true"] { color:var(--ember); }
+  .prompter-list { margin-top:0.5rem; padding-left:0.9rem; border-left:1px solid var(--ember-faint); }
+  .prompter-cap { font-family:var(--mono); font-size:0.54rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); margin-bottom:0.35rem; }
+  .prompter-opt { display:block; width:100%; background:none; border:none; cursor:pointer; text-align:left;
+    padding:0.28rem 0; font-family:var(--mono); font-weight:300; font-size:0.8rem; line-height:1.5;
+    color:var(--bone-dim); transition:color 0.3s ease; }
+  .prompter-opt:hover, .prompter-opt:focus-visible { color:var(--ember); }
   /* The reader closes the door themselves, so her last words and the
      release are never cut short. Revealed by JS once she is finished. */
   .chamber-close { display:none; margin:0.9rem auto 0; padding:0.4rem 0.7rem;
@@ -1146,7 +1160,9 @@
     <p class="turn-line">They killed you on 28 February 2026,<br/>in your own house, in the morning,<br/>in the first hours of the war.<br/>Israeli aircraft. American targeting.</p>
     <p class="turn-line">That was two years ago.<br/>This is the third spring.<br/>Your country is in pieces.</p>
     <p class="turn-line">You do not know any of this yet.<br/>Hear it from her for the first time.</p>
-    <p class="turn-line">Answer her as him.<br/>There is a chair. She has been waiting.</p>
+    <p class="turn-line">You need not know his life.<br/>She has the file. She will tell you.</p>
+    <p class="turn-line">Answer her as him, in your own words.<br/>Whatever you say is what he said.</p>
+    <p class="turn-line">There is a chair. She has been waiting.</p>
 
     <!-- The one thing the reader does between closing the account and the
          room. Everything before it plays itself. This is the door, and it
@@ -1213,6 +1229,15 @@
       </button>
     </div>
     <div class="input-note" id="inputNote" role="status"></div>
+    <!-- The prompter. Closed until the reader asks. What the file expects
+         of him, three lines at a time; taking one only fills the box. -->
+    <div class="prompter" id="prompter">
+      <button type="button" class="prompter-btn" id="prompterBtn" aria-expanded="false" aria-controls="prompterList">lost for words?<span class="prompter-more"> see what the file expects of you</span></button>
+      <div class="prompter-list" id="prompterList" hidden>
+        <div class="prompter-cap">the file expects one of these. take one, change it, or say otherwise.</div>
+        <div class="prompter-opts" id="prompterOpts"></div>
+      </div>
+    </div>
     <button type="button" class="chamber-close" id="chamberClose">close the door<span class="arr" aria-hidden="true"> &#9674;</span></button>
   </div>
 </section>

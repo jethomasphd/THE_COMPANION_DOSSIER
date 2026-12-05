@@ -620,6 +620,10 @@
     var sendBtn = document.getElementById('sendBtn');
     var srLive = document.getElementById('srLive');
     var closeBtn = document.getElementById('chamberClose');
+    var prompter = document.getElementById('prompter');
+    var prompterBtn = document.getElementById('prompterBtn');
+    var prompterList = document.getElementById('prompterList');
+    var prompterOpts = document.getElementById('prompterOpts');
 
     var awaitingClose = false;
     var phase = 'procedure';
@@ -758,7 +762,66 @@
     function setInputEnabled(on) {
       reply.disabled = !on;
       if (sendBtn) sendBtn.disabled = !on || !reply.value.trim();
+      if (prompter) prompter.classList.toggle('ready', !!on && !ended);
+      if (!on) closePrompter();
+      // The foot of the room just changed height. Keep her newest words in
+      // view (this never moves a reader who has scrolled back up).
+      scrollDown(true);
       if (on) { reply.focus(); }
+    }
+
+    // Where the scene stands, for the reader's sake: the first reply is its
+    // own moment, and after it the arc's phase is the guide.
+    function standing() {
+      return (ENDOR.API.readerTurnCount() === 0) ? 'opening' : phase;
+    }
+
+    // One whisper per turn of the scene, never repeated. It tells the reader
+    // what just happened and that the move is theirs. It yields to the note
+    // that says her answer is below, and it clears as soon as they type.
+    var hinted = {};
+    var currentHint = '';
+    function offerHint() {
+      var key = standing();
+      var text = (ENDOR.Chamber.HINTS || {})[key];
+      if (!text || hinted[key] || !atFoot()) return;
+      hinted[key] = true;
+      currentHint = text;
+      note.textContent = text;
+    }
+
+    // The prompter. Closed until asked for. It offers what the file expects
+    // of him at this point in the scene; taking a line only fills the box.
+    function closePrompter() {
+      if (!prompterList || prompterList.hidden) return;
+      prompterList.hidden = true;
+      if (prompterBtn) prompterBtn.setAttribute('aria-expanded', 'false');
+      scrollDown(true);
+    }
+    function openPrompter() {
+      if (!prompterList || !prompterOpts || reply.disabled || ended) return;
+      var lines = (ENDOR.Chamber.PROMPTER || {})[standing()] || [];
+      if (!lines.length) return;
+      prompterOpts.innerHTML = '';
+      lines.forEach(function (text) {
+        var opt = document.createElement('button');
+        opt.type = 'button';
+        opt.className = 'prompter-opt';
+        opt.textContent = text;
+        opt.addEventListener('click', function (e) {
+          e.stopPropagation();
+          reply.value = text;
+          clearHint();
+          autoGrow();
+          syncSend();
+          closePrompter();
+          reply.focus();
+        });
+        prompterOpts.appendChild(opt);
+      });
+      prompterList.hidden = false;
+      if (prompterBtn) prompterBtn.setAttribute('aria-expanded', 'true');
+      scrollDown(true);   // the list took room from the log; keep her question in view
     }
 
     function applyArc(text) {
@@ -811,6 +874,7 @@
       if (!ended) return;
       var row = document.querySelector('.chamber-input .input-row');
       if (row) row.style.display = 'none';
+      if (prompter) prompter.style.display = 'none';
       note.textContent = '';
       awaitingClose = true;
       if (closeBtn) {
@@ -923,6 +987,8 @@
       busy = false;
       if (ENDOR.API.readerTurnCount() >= MAX_READER_TURNS) { forceRelease(); return; }
       setInputEnabled(true);
+      note.textContent = '';
+      offerHint();
       noteIfAway();
     }
 
@@ -956,6 +1022,8 @@
         busy = false;
         if (ENDOR.API.readerTurnCount() >= MAX_READER_TURNS) { forceRelease(); return; }
         setInputEnabled(true);
+        note.textContent = '';
+        offerHint();
         noteIfAway();
         return;
       }
@@ -1034,6 +1102,10 @@
       reply.addEventListener('input', autoGrow);
       reply.addEventListener('input', syncSend);
       if (sendBtn) sendBtn.addEventListener('click', trySend);
+      if (prompterBtn) prompterBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (prompterList && prompterList.hidden) openPrompter(); else closePrompter();
+      });
 
       // The click out at the end. The reader closes the door when ready.
       if (closeBtn) closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeOut(); });
@@ -1074,13 +1146,13 @@
       var openDelay = REDUCED ? 0 : (paras - 1) * 750 + 900;
       setTimeout(function () {
         if (ended) return;
-        note.textContent = 'answer her. in your own words.';
         setInputEnabled(true);
+        offerHint();
       }, openDelay);
     }
 
     function clearHint() {
-      if (note.textContent === 'answer her. in your own words.') note.textContent = '';
+      if (currentHint && note.textContent === currentHint) note.textContent = '';
     }
 
     function autoGrow() {
