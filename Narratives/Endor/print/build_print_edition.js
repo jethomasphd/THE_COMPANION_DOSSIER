@@ -74,7 +74,7 @@ const CHAPTERS = [
   { num: 'I', title: 'The Printer', body: [
     'The printer stops, and in the silence after it she keeps reading.',
     'She knows the brief by heart. She has carried it for fourteen weeks, the whole of the preparation, since the first day of the ingest. She reads it now the way some people pray and others bite their nails, because she does not know what else to do with her hands.',
-    'You are in the doorway. She has not looked up.',
+    'You are in the doorway. She has not looked up. You could not say how long you have been standing there, or how you came.',
     'There is a binder on the table beside her, and a cup of coffee she has let go cold. The binder is gray, gone soft at the corners, the spine frayed to threads. It is her training binder, from her first year, and it has ridden in the bottom of a bag through every posting since. It is older than her clearance. She has not opened it in years. While she reads, her thumb moves along the spine, back and forth, back and forth, the way a thumb moves along a rosary that the hand has forgotten it is holding.',
     'Above her a fluorescent tube ticks and buzzes, a small dry sound, like a fly that has gotten into the light and cannot get out and will not stop. Under that, through the wall, a low continuous hum. That is the Protocol, or as much of it as a body can hear: racks of cold storage in the next room, holding what they gathered of him at temperature. It hums like a freezer because that is what it is, a freezer, indifferent, full.',
     'On the wall there is a clock with hands. It says eight minutes to the hour.',
