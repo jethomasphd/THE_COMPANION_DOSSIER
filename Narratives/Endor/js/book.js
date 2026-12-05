@@ -939,7 +939,12 @@
     function updateCut() {
       if (!stream || stream.cut >= 0) return;
       var m = /return to baseline[.!]?/i.exec(stream.buf);
-      if (m) stream.cut = m.index + m[0].length;
+      if (!m) return;
+      var end = m.index + m[0].length;
+      // Her full stop can arrive a beat after the words. While the line is
+      // still coming and nothing follows the words yet, wait for it.
+      if (!stream.done && end === stream.buf.length && !/[.!]$/.test(m[0])) return;
+      stream.cut = end;
     }
 
     function startSpeaking() {
@@ -1010,7 +1015,7 @@
     function onStreamDone(full) {
       if (REDUCED) {
         hideThinking();
-        var text = (full || '').trim();
+        var text = (full || '').trim().replace(/(return to baseline)$/i, '$1.');
         var cues = ENDOR.Arc.classify(text);
         var shown = cues.release ? truncateAtRelease(text) : text;
         alexHasSpoken = true;
@@ -1030,6 +1035,8 @@
       if (!stream) return;            // already cleaned up by an error
       // Trust the authoritative full text in case a delta was dropped.
       if (full && full.length > stream.buf.length) stream.buf = full;
+      // If she left the full stop off the release line, the room supplies it.
+      stream.buf = stream.buf.replace(/(return to baseline)\s*$/i, '$1.');
       stream.done = true;
       updateCut();
       if (!stream.line) startSpeaking();
