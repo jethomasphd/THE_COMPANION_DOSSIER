@@ -575,7 +575,21 @@
   .send-btn:hover:not([disabled]), .send-btn:focus-visible {
     color:var(--ember); border-color:var(--ember-dim); transform:translateY(-1px); }
   .send-btn[disabled] { opacity:0.32; cursor:default; }
-  .input-note { margin-top:0.6rem; font-family:var(--mono); font-size:0.48rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash-faint); min-height:1.2em; }
+  .input-note { margin-top:0.6rem; font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); min-height:1.6em; }
+  /* The prompter: what the file expects of him. Furniture until asked for. */
+  .prompter { display:none; margin-top:0.35rem; }
+  .prompter.ready { display:block; }
+  .prompter-btn { background:none; border:none; padding:0.2rem 0; cursor:pointer; text-align:left;
+    font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--ember-dim); transition:color 0.4s ease; }
+  .prompter-btn .prompter-more { color:var(--ash); }
+  .prompter-btn:hover, .prompter-btn:focus-visible, .prompter-btn[aria-expanded="true"] { color:var(--ember); }
+  .prompter-list { margin-top:0.5rem; padding-left:0.9rem; border-left:1px solid var(--ember-faint); }
+  .prompter-cap { font-family:var(--mono); font-size:0.54rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); margin-bottom:0.35rem; }
+  .prompter-opt { display:block; width:100%; background:none; border:none; cursor:pointer; text-align:left;
+    padding:0.28rem 0; font-family:var(--mono); font-weight:300; font-size:0.8rem; line-height:1.5;
+    color:var(--bone-dim); transition:color 0.3s ease; }
+  .prompter-opt:hover, .prompter-opt:focus-visible { color:var(--ember); }
   /* The reader closes the door themselves, so her last words and the
      release are never cut short. Revealed by JS once she is finished. */
   .chamber-close { display:none; margin:0.9rem auto 0; padding:0.4rem 0.7rem;
@@ -944,7 +958,7 @@
           <p class="dispatch"><span class="slug">Wire Service &#183; the winter after</span>Within the year the country comes apart along seams no map had drawn. The cities to one faction, the provinces to another, the shrines to a third. Each swears it carries his blessing. None can prove it.</p>
           <p class="dispatch"><span class="slug">Field Dispatch &#183; the third spring, 2028</span>Two years since the morning they killed him, and nothing holds. In every tongue the country keeps, the factions ask one question. What would the Leader have done.</p>
           <p class="dispatch"><span class="slug">No Distribution &#183; off every book</span>He cannot be asked. So it is decided, quietly, to ask him anyway. The record is gathered, every word he left in the world, and the gathering takes fourteen weeks. A chamber is prepared with a chair, and someone is sent in who has read all of it.</p>
-          <p class="dispatch-close">What follows was set down by a witness who stood in the doorway and said nothing, the way <span class="gloss" data-note="witnesses" role="button" tabindex="0" aria-expanded="false">the witnesses at Endor stood in the dark and said nothing</span>. Read it the way a witness reads. Then turn the last page.</p>
+          <p class="dispatch-close">What follows was set down by a witness who stood in the doorway as <span class="gloss" data-note="witnesses" role="button" tabindex="0" aria-expanded="false">the witnesses at Endor stood in the dark</span>, and who spoke only once. Read it the way a witness reads. Then turn the last page.</p>
         </div>
       </section>
 
@@ -956,11 +970,11 @@
         <div class="prose">
           <p class="stamp"><em>8:00</em></p>
           <p class="dropcap">The printer stops, and in the silence after it she keeps reading.</p>
-          <p>She knows the brief by heart. She has known it for fourteen weeks, the whole of the preparation, since the first day of the ingest. She reads it now the way some people pray and others bite their nails, because she does not know what else to do with her hands.</p>
-          <p>You are in the doorway. She has not looked up.</p>
-          <p>There is a binder on the table beside her, gray, gone soft at the corners, the spine frayed to threads. It is her training binder, from her first year, and it has ridden in the bottom of a bag through every posting since. It is older than her clearance. She has not opened it in years. While she reads, her thumb moves along the spine, back and forth, back and forth, the way a thumb moves along a rosary that the hand has forgotten it is holding.</p>
+          <p>She knows the brief by heart. She has carried it for fourteen weeks, the whole of the preparation, since the first day of the ingest. She reads it now the way some people pray and others bite their nails, because she does not know what else to do with her hands.</p>
+          <p>You are in the doorway. She has not looked up. You could not say how long you have been standing there, or how you came.</p>
+          <p>There is a binder on the table beside her, and a cup of coffee she has let go cold. The binder is gray, gone soft at the corners, the spine frayed to threads. It is her training binder, from her first year, and it has ridden in the bottom of a bag through every posting since. It is older than her clearance. She has not opened it in years. While she reads, her thumb moves along the spine, back and forth, back and forth, the way a thumb moves along a rosary that the hand has forgotten it is holding.</p>
           <p>Above her a fluorescent tube ticks and buzzes, a small dry sound, like a fly that has gotten into the light and cannot get out and will not stop. Under that, through the wall, a low continuous hum. That is the Protocol, or as much of it as a body can hear: racks of cold storage in the next room, holding what they gathered of him at temperature. It hums like a freezer because that is what it is, a freezer, indifferent, full.</p>
-          <p>On the wall there is a clock with hands. It says eight minutes.</p>
+          <p>On the wall there is a clock with hands. It says eight minutes to the hour.</p>
           <p>She has eight minutes.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
@@ -989,10 +1003,10 @@
         <figure class="plate" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#plate-3"/></svg></figure>
         <div class="prose">
           <p class="dropcap">She begins to brief you the way she was trained to brief.</p>
-          <p>Two operational objectives, she says. Asset location. Reunification framework. The subject's prior, the affect mapping, the fourteen-week ingest, the redundancy in the logging, the voice in the chamber and the color on the wall and the name. She uses the words the way you put down stones to cross a river without getting wet. Asset. Subject. Framework. Ingest. The words are dry and they hold her weight and they keep her feet out of the water.</p>
+          <p>Two operational objectives, she says. Asset location. Reunification framework. The subject's prior, the affect mapping, the fourteen-week ingest, the redundancy in the logging, the voice in the chamber, the color on the wall, and the rule that the subject is never given her name. She uses the words the way you put down stones to cross a river without getting wet. Asset. Subject. Framework. Ingest. The words are dry and they hold her weight and they keep her feet out of the water.</p>
           <p>You say her name.</p>
           <p data-gate="name">Just that. Just <em>Alex.</em></p>
-          <p><span class="gloss" data-note="witnesses" role="button" tabindex="0" aria-expanded="false">The two men who went up to Endor in the dark did not speak.</span> That is in the text. They watched, and they brought the king to the door, and Scripture keeps no record of their voices. So when you say her name, you have broken something you were not supposed to break, the way the whole night is a breaking of something that was supposed to stay closed.</p>
+          <p><span class="gloss" data-note="witnesses" role="button" tabindex="0" aria-expanded="false">The two men who went up to Endor in the dark did not speak.</span> They watched, and they brought the king to the door, and Scripture keeps no record of their voices. So when you say her name, you have broken something you were not supposed to break, the way the whole night is a breaking of something that was supposed to stay closed.</p>
           <p>The brief goes out of her like air going out of a room.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
@@ -1025,15 +1039,15 @@
         <figure class="plate" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#plate-5"/></svg></figure>
         <div class="prose">
           <p class="dropcap">Let me tell you who he is, she says. Before he is a subject. While he is still a man.</p>
-          <p>He was eighty-six. They killed him on a Saturday morning at the end of February, in his own house, in the first hours of the war, with the sun up, which is not how such a thing is usually done. He was a theologian and he was a poet, and the poet is not a flourish, it is documented, he wrote verse as a young man and read it all his life and could give you back a poem forty years after hearing it once. Under the regime that came before his, the Shah's police arrested him six times in thirteen years and did to him the things that police did, and then sent him into the desert for three, and he never spoke of it publicly, not once, in the fifty years after. He kept the prayers. He loved his wife. At forty-two a bomb hidden in a tape recorder took the use of his right arm, and he learned to write with the other hand, and he wrote with it for the next forty-five years.</p>
+          <p>He was eighty-six. They killed him on a Saturday morning at the end of February, in his own house, in the first hours of the war, with the sun up, which is not how such a thing is usually done. He was a theologian and he was a poet, and the poet is not a flourish, it is documented, he wrote verse as a young man and read it all his life and could give you back a poem forty years after hearing it once. Under the regime that came before his, the Shah's police arrested him six times in thirteen years and did to him the things such police do, and then sent him into the desert for three years. He kept the prayers. He loved his wife. At forty-two a bomb hidden in a tape recorder took the use of his right arm, and he learned to write with the other hand, and he wrote with it for the next forty-four years.</p>
           <p>That is the part she keeps. The hand that was not the right hand. She does not say why. She does not have to. It is fragility and it is pride and it is a man doing the thing he was for, with the wrong arm, for longer than she has been alive.</p>
-          <p>He had six children. One of his daughters died in the house with him, and a granddaughter, and a son-in-law, and a daughter-in-law. A son who was not there was named Supreme Leader nine days later. There is a page in the file that lists the dead by name and age and she has stopped being able to read it as a list.</p>
+          <p>He had six children. One of his daughters died in the house with him, and a granddaughter, and a son-in-law, and a daughter-in-law. A son who was not there was named Supreme Leader eight days later. There is a page in the file that lists the dead by name and age and she has stopped being able to read it as a list.</p>
           <p>His wife was carried out alive and did not wake. On the second of March the state said she had died of her injuries. On the twelfth the state said that had been an error, and that she was living. Alex has gone over those ten days more carefully than anything else in the file, because she cannot work out who was lying, or whether anyone was, or which of those would be worse.</p>
           <p>He ordered torture. He was, by the most generous accounting anyone has ever offered, responsible for the deaths of tens of thousands. He believed, in his own framework, that he was doing what God required.</p>
-          <p>And her country killed him. She wants that said plainly, once, out loud, before anyone in this building says the word asset again. The aircraft over the house were not American. The intelligence that put them over that house was. She has heard people in this building lean on that distinction and she will not lean on it. We killed him on the twenty-eighth of February. Then we spent fourteen weeks learning him well enough to bring him back and ask him for help.</p>
+          <p>And her country killed him. She wants that said plainly, once, out loud, before anyone in this building says the word asset again. The aircraft over the house were not American. The intelligence that put them over that house was. She has heard people in this building lean on that distinction and she will not lean on it. We killed him on the twenty-eighth of February. Two years later we spent fourteen weeks learning him well enough to bring him back and ask him for help.</p>
           <p>She has read everything he ever wrote, and everything written about him, and the things the system imagined from the shape of what was missing. She knows him better than her husband knows her.</p>
-          <p><span class="gloss" data-note="lazarus" role="button" tabindex="0" aria-expanded="false">When Jesus came to the tomb</span>, the people said, <em>behold how He loved him.</em> And then the shortest verse. The only one in all of it permitted to call the dead back out, and He wept doing it.</p>
-          <p>Alex has not wept since her wedding. She has been very careful about it. You leave it at home. You cry in the car.</p>
+          <p><span class="gloss" data-note="lazarus" role="button" tabindex="0" aria-expanded="false">When Jesus came to the tomb</span>, He wept, which is the shortest verse there is, and the people watching said, <em>behold how He loved him.</em> The only one in all of it permitted to call the dead back out, and He wept before He did it.</p>
+          <p>Alex has not wept since her wedding. People in her trade have rules for it. You leave it at home. You cry in the car. Alex has kept a harder rule than either, and she has been very careful about it.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
         <div class="folio" aria-hidden="true">v</div>
@@ -1048,13 +1062,13 @@
           <p class="dropcap">There is a third question, she says, and it is not on the brief.</p>
           <p>She has prepared it the way you prepare the thing you are not sure you will be brave enough to ask. She will ask it, if she can find the place. She wants to ask the dead man how he raised his children during the war, in a country that was doing what it told itself it had to do. She does not say it operationally. What she says, to herself, to you, is smaller and worse than that. <em>I want to know what I do.</em></p>
           <p><span class="gloss" data-note="whirlwind" role="button" tabindex="0" aria-expanded="false">Job asked his question into the whirlwind and got a different question back.</span> <em>Where wast thou when I laid the foundations of the earth.</em> The Third Question is the kind you ask knowing the answer may unmake you, and knowing you may get no answer at all. All week a verse has followed her that she does not want. <em><span class="gloss" data-note="slay" role="button" tabindex="0" aria-expanded="false">Though he slay me, yet will I trust in him.</span></em> She has stopped trying to put it down.</p>
-          <p>She is good at this work, she says, and then she says the thing no one has ever asked her. She was good at it before they found her. She learned to read a man's face before she learned to read a book. She learned to time her father's mood by the curve of his lip.</p>
+          <p>She is good at this work, she says, and then she answers the question no one has ever asked her. She was good at it before they found her. She learned to read a man's face before she learned to read a book. She learned to time her father's mood by the curve of his lip.</p>
           <p>She does not say the word. She does not need the word. <em>I leave</em>, she says, <em>but I do not become someone else. I take this with me into the nursery.</em></p>
           <p>There is a verse they cross-stitch and hang over cribs. <em><span class="gloss" data-note="formed" role="button" tabindex="0" aria-expanded="false">Before I formed thee in the belly I knew thee.</span></em> She hears it now and feels it bend the wrong way. A shaping she did not agree to. A knowing that came before she could refuse it.</p>
           <p>Her hand goes to her stomach. Once.</p>
           <p>This is the line. After tonight, no more. She told herself she was doing this so the child would grow up in a country that did not need it done. She does not believe that anymore. She is going to do it anyway, because the alternative is that someone less careful does it instead.</p>
-          <p>She does not say any of this aloud. It crosses her face, and you read it, because she has let you, which is the most that she will let anyone.</p>
-          <p><span class="gloss" data-note="magnificat" role="button" tabindex="0" aria-expanded="false">Mary was two months along when she sang that God had put down the mighty from their seats.</span> Alex is two months along and carries the thing she can never sing to anyone: that the mighty do not stay down, that tonight her country brings one back up, and that she is the one sent in to meet him.</p>
+          <p>She does not say that part aloud. It crosses her face, and you read it, because she has let you, which is the most that she will let anyone.</p>
+          <p><span class="gloss" data-note="magnificat" role="button" tabindex="0" aria-expanded="false">Mary was newly with child when she sang that God had put down the mighty from their seats.</span> Alex is two months along and carries the thing she can never sing to anyone: that the mighty do not stay down, that tonight her country brings one back up, and that she is the one sent in to meet him.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
         <div class="folio" aria-hidden="true">vi</div>
@@ -1068,13 +1082,13 @@
         <div class="prose">
           <p class="stamp"><em>1:00.</em></p>
           <p class="dropcap">She turns to you, and for the first time she is not looking at a fixture in the room. She is looking at a person she needs.</p>
-          <p>She takes a folded paper from inside her jacket. It has been folded and unfolded enough that the crease is going soft, the way the binder spine is going soft, the way everything she touches for long enough gives way. She presses it into your hand.</p>
+          <p>She takes a folded paper from inside her jacket. It has been folded and unfolded enough that the crease is going soft, the way the binder has gone soft, the way everything she touches for long enough gives way. She presses it into your hand.</p>
           <p>Don't send it, she says. Unless.</p>
           <p>She does not finish. The end of the sentence is the heaviest part and she leaves it out, and the space where it should be is the loudest thing in the room.</p>
           <p>The chamber is off every book. No one has gone as deep into the Protocol as she is about to go, and no one can say what it costs the one who goes in. If tonight goes wrong, there will be no record that she was ever here. There will be a history teacher at a kitchen table, waiting for someone who is not coming home, and a letter.</p>
           <p>Stay, she says. Watch with me.</p>
           <p><span class="gloss" data-note="gethsemane" role="button" tabindex="0" aria-expanded="false">In the garden at Gethsemane</span>, the night before, Jesus asked them to stay awake with Him, and three times they slept, and three times He came back, and after the third time He did not rebuke them. He said, sleep now, the hour is here.</p>
-          <p>You will not sleep. You agree by not saying no, because the witnesses do not speak.</p>
+          <p>You will not sleep. You agree by not saying no. You have spoken once tonight already, and the witnesses do not speak.</p>
           <p>She does not thank you. To thank you would be to admit what is happening, and that would break it, and she will not break it. Not this close to the door.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
@@ -1094,7 +1108,7 @@
           <p>She goes through.</p>
           <p>The door closes.</p>
           <p>The hum continues. The buzz continues, the fly in the light. The printer has stopped and will not start again. The clock has a minute left and then it does not.</p>
-          <p>You are alone in the green room with the binders and the cold coffee and the folded paper in your hand.</p>
+          <p>You are alone in the room with the binder and the cold coffee and the folded paper in your hand.</p>
           <p>The interrogation happens off-page.</p>
         </div>
         <div class="sep" aria-hidden="true">&#183;  &#183;  &#183;</div>
@@ -1139,14 +1153,16 @@
   <div class="threshold-inner" id="turnLines">
     <h2 class="sr-only">The threshold</h2>
     <p class="turn-line">You were not the witness.</p>
-    <p class="turn-line">The binder was yours.<br/>The fourteen weeks were yours.</p>
+    <p class="turn-line">The file was yours.<br/>The fourteen weeks were yours.</p>
     <p class="turn-line">Every word you ever said was indexed,<br/>embedded, learned. And the shape of<br/>what you never said was imagined.</p>
     <p class="turn-line">You have been the one being prepared.</p>
     <p class="turn-line">You are the old cleric.<br/>Supreme Leader of Iran,<br/>thirty-six years of it.</p>
     <p class="turn-line">They killed you on 28 February 2026,<br/>in your own house, in the morning,<br/>in the first hours of the war.<br/>Israeli aircraft. American targeting.</p>
     <p class="turn-line">That was two years ago.<br/>This is the third spring.<br/>Your country is in pieces.</p>
     <p class="turn-line">You do not know any of this yet.<br/>Hear it from her for the first time.</p>
-    <p class="turn-line">Answer her as him.<br/>There is a chair. She has been waiting.</p>
+    <p class="turn-line">You need not know his life.<br/>She has the file. She will tell you.</p>
+    <p class="turn-line">Answer her as him, in your own words.<br/>Whatever you say is what he said.</p>
+    <p class="turn-line">There is a chair. She has been waiting.</p>
 
     <!-- The one thing the reader does between closing the account and the
          room. Everything before it plays itself. This is the door, and it
@@ -1213,6 +1229,15 @@
       </button>
     </div>
     <div class="input-note" id="inputNote" role="status"></div>
+    <!-- The prompter. Closed until the reader asks. What the file expects
+         of him, three lines at a time; taking one only fills the box. -->
+    <div class="prompter" id="prompter">
+      <button type="button" class="prompter-btn" id="prompterBtn" aria-expanded="false" aria-controls="prompterList">lost for words?<span class="prompter-more"> see what the file expects of you</span></button>
+      <div class="prompter-list" id="prompterList" hidden>
+        <div class="prompter-cap">the file expects one of these. take one, change it, or say otherwise.</div>
+        <div class="prompter-opts" id="prompterOpts"></div>
+      </div>
+    </div>
     <button type="button" class="chamber-close" id="chamberClose">close the door<span class="arr" aria-hidden="true"> &#9674;</span></button>
   </div>
 </section>
@@ -1226,6 +1251,7 @@
     <h2 class="sr-only">Coda</h2>
 
     <div class="coda-block coda-remains" id="codaRemains">
+      <p class="stz">What you would have said to her is not in any file.</p>
       <p class="stz">The voice fades. The vessel dissolves. He is no longer present.</p>
       <p class="stz">But the work remains.</p>
       <p class="stz">Every insight discovered together. Every reframing.<br/>Every moment of clarity. These persist.<br/>They belong to you now.</p>
@@ -1266,14 +1292,14 @@ Elizabeth Sparano, MA  &amp;  Jacob E. Thomas, MA, PhD</div>
 
     <section class="bio">
       <h4 class="bio-name">Elizabeth Sparano, <span class="bio-post">MA</span></h4>
-      <p>MA in Forensic Psychology, Marymount University. BS in Psychology and Criminal Justice, Baldwin-Wallace University. Previously, she was a Principal Investigator at the U.S. Naval Research Laboratory, working on deception detection, hostile intent assessment, and the behavioral indicators that identify a threat before an attack rather than after it. As a certified Human Factors Analyst Profiler she built behavioral profiles of foreign actors for all-source intelligence. She now works on training and evaluating artificial intelligence systems through contract work with some of the biggest AI labs including Outlier, Amazon, Google, and Brainfuse.</p>
-      <p class="bio-tie">Alex is hers, including the name. The interrogation room comes from her field, and so does the question the story is built on: what it costs the person who is good at reading people.</p>
+      <p>Trained in forensic psychology, she was a Principal Investigator at the U.S. Naval Research Laboratory, where she studied deception, hostile intent, and the signs that mark a threat before an attack and not after it. She now trains and evaluates artificial intelligence systems.</p>
+      <p class="bio-tie">Alex is hers, including the name. So is the question under the story: what it costs to be good at reading people.</p>
     </section>
 
     <section class="bio">
       <h4 class="bio-name">Jacob E. Thomas, <span class="bio-post">MA, PhD</span></h4>
-      <p>PhD in Health Behavior, University of Texas at Austin. MA in Clinical Psychology, Columbia University. He studies how information environments shape mental health and behavior, and has worked for more than a decade at Bellevue, NewYork-Presbyterian, and Parkland, and in laboratories at NYU, Columbia, and across the University of Texas System, on NIH, CDC, and DoD funded research. He is a data scientist and AI strategist, and he builds open-source research tools, including one for AI-mediated historical dialogue.</p>
-      <p class="bio-tie">The Protocol is the dark version of a thing he actually builds. This is an early foray into experimental fiction for him, and the live chamber is the part he wanted to try.</p>
+      <p>A data scientist and AI strategist in Austin, Texas, he studies how information environments shape mental health and behavior, after more than a decade of research in hospitals and university laboratories. He builds open-source research tools, including one for AI-mediated historical dialogue.</p>
+      <p class="bio-tie">The Protocol is the dark version of a thing he actually builds. This is an early foray into fiction, and the live chamber is the part he wanted to try.</p>
     </section>
 
     <div class="bm-colophon">

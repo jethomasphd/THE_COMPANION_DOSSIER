@@ -74,7 +74,7 @@ ENDOR.Marginalia = (function () {
     magnificat: {
       ref: 'Luke 1:52',
       title: 'Mary’s song',
-      body: 'Newly pregnant, Mary sings that God has put down the mighty from their seats and lifted up the lowly. It is the most political song in the Bible, sung by a young woman about the child she is carrying. Alex is also two months along. In her story the mighty do not stay down, and she is the one sent in to meet the one coming back up.'
+      body: 'Newly pregnant, Mary sings that God has put down the mighty from their seats and lifted up the lowly. It is the most political song in the Bible, sung by a young woman about the child she is carrying. Alex is two months along. In her story the mighty do not stay down, and she is the one sent in to meet the one coming back up.'
     },
 
     gethsemane: {

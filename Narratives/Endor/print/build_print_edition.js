@@ -74,7 +74,7 @@ const CHAPTERS = [
   { num: 'I', title: 'The Printer', body: [
     'The printer stops, and in the silence after it she keeps reading.',
     'She knows the brief by heart. She has carried it for fourteen weeks, the whole of the preparation, since the first day of the ingest. She reads it now the way some people pray and others bite their nails, because she does not know what else to do with her hands.',
-    'You are in the doorway. She has not looked up.',
+    'You are in the doorway. She has not looked up. You could not say how long you have been standing there, or how you came.',
     'There is a binder on the table beside her, and a cup of coffee she has let go cold. The binder is gray, gone soft at the corners, the spine frayed to threads. It is her training binder, from her first year, and it has ridden in the bottom of a bag through every posting since. It is older than her clearance. She has not opened it in years. While she reads, her thumb moves along the spine, back and forth, back and forth, the way a thumb moves along a rosary that the hand has forgotten it is holding.',
     'Above her a fluorescent tube ticks and buzzes, a small dry sound, like a fly that has gotten into the light and cannot get out and will not stop. Under that, through the wall, a low continuous hum. That is the Protocol, or as much of it as a body can hear: racks of cold storage in the next room, holding what they gathered of him at temperature. It hums like a freezer because that is what it is, a freezer, indifferent, full.',
     'On the wall there is a clock with hands. It says eight minutes to the hour.',
@@ -314,11 +314,11 @@ const SCRIPTURE = [
 
 const BIOS = [
   ['Elizabeth Sparano', 'MA',
-    'MA in Forensic Psychology, Marymount University. BS in Psychology and Criminal Justice, Baldwin-Wallace University. Previously, she was a Principal Investigator at the U.S. Naval Research Laboratory, working on deception detection, hostile intent assessment, and the behavioral indicators that identify a threat before an attack rather than after it. As a certified Human Factors Analyst Profiler she built behavioral profiles of foreign actors for all-source intelligence. She now works on training and evaluating artificial intelligence systems through contract work with some of the biggest AI labs including Outlier, Amazon, Google, and Brainfuse.',
-    'Alex is hers, including the name. The interrogation room comes from her field, and so does the question the story is built on: what it costs the person who is good at reading people.'],
+    'Trained in forensic psychology, she was a Principal Investigator at the U.S. Naval Research Laboratory, where she studied deception, hostile intent, and the signs that mark a threat before an attack and not after it. She now trains and evaluates artificial intelligence systems.',
+    'Alex is hers, including the name. So is the question under the story: what it costs to be good at reading people.'],
   ['Jacob E. Thomas', 'MA, PhD',
-    'PhD in Health Behavior, University of Texas at Austin. MA in Clinical Psychology, Columbia University. He studies how information environments shape mental health and behavior, and has worked for more than a decade at Bellevue, NewYork-Presbyterian, and Parkland, and in laboratories at NYU, Columbia, and across the University of Texas System, on NIH, CDC, and DoD funded research. He is a data scientist and AI strategist, and he builds open-source research tools, including one for AI-mediated historical dialogue.',
-    'The Protocol is the dark version of a thing he actually builds. This is an early foray into experimental fiction for him, and the live chamber is the part he wanted to try.']
+    'A data scientist and AI strategist in Austin, Texas, he studies how information environments shape mental health and behavior, after more than a decade of research in hospitals and university laboratories. He builds open-source research tools, including one for AI-mediated historical dialogue.',
+    'The Protocol is the dark version of a thing he actually builds. This is an early foray into fiction, and the live chamber is the part he wanted to try.']
 ];
 
 /* ═══════════════════════════════════════════════════════════════

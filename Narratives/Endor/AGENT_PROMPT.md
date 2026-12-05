@@ -47,7 +47,7 @@ This is the climax and the most important part of the build. It is also the tech
 
 ## 5. Guardrails that are load-bearing
 
-The war and the warheads are a fiction that frames a scene about grief and conscience. The system prompt in `seed.md` already instructs Alex never to produce real operational, tactical, or weapons information and to stay in her grief-and-conscience register if a reader pushes there. Preserve that prompt verbatim. Do not soften it, do not add assistant-style hedging to it, and do not let any code path turn the chamber into a vehicle for real-world harmful content.
+The war and the missing nuclear material are a fiction that frames a scene about grief and conscience. The system prompt in `seed.md` already instructs Alex never to produce real operational, tactical, or weapons information and to stay in her grief-and-conscience register if a reader pushes there. Preserve that prompt verbatim. Do not soften it, do not add assistant-style hedging to it, and do not let any code path turn the chamber into a vehicle for real-world harmful content.
 
 ## 6. Quality bar
 
