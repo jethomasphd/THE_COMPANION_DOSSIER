@@ -620,10 +620,8 @@
     var sendBtn = document.getElementById('sendBtn');
     var srLive = document.getElementById('srLive');
     var closeBtn = document.getElementById('chamberClose');
-    var prompter = document.getElementById('prompter');
-    var prompterBtn = document.getElementById('prompterBtn');
-    var prompterList = document.getElementById('prompterList');
-    var prompterOpts = document.getElementById('prompterOpts');
+    var pills = document.getElementById('pills');
+    var pillsRow = document.getElementById('pillsRow');
 
     var awaitingClose = false;
     var phase = 'procedure';
@@ -762,10 +760,9 @@
     function setInputEnabled(on) {
       reply.disabled = !on;
       if (sendBtn) sendBtn.disabled = !on || !reply.value.trim();
-      if (prompter) prompter.classList.toggle('ready', !!on && !ended);
-      if (!on) closePrompter();
-      // The foot of the room just changed height. Keep her newest words in
-      // view (this never moves a reader who has scrolled back up).
+      if (!on) hidePills();
+      // The foot of the room may have changed height. Keep her newest words
+      // in view (this never moves a reader who has scrolled back up).
       scrollDown(true);
       if (on) { reply.focus(); }
     }
@@ -776,52 +773,130 @@
       return (ENDOR.API.readerTurnCount() === 0) ? 'opening' : phase;
     }
 
-    // One whisper per turn of the scene, never repeated. It tells the reader
-    // what just happened and that the move is theirs. It yields to the note
-    // that says her answer is below, and it clears as soon as they type.
+    // One whisper per turn of the scene, never repeated. It says what just
+    // happened and what there is to think about. It yields to the note that
+    // says her answer is below, and it clears as soon as the reader types.
     var hinted = {};
     var currentHint = '';
-    function offerHint() {
+    function offerHint(spoken) {
+      var H = ENDOR.Chamber.HINTS || {};
       var key = standing();
-      var text = (ENDOR.Chamber.HINTS || {})[key];
+      // One real person set against his numbers is its own moment, whatever
+      // the phase.
+      if (spoken && /saqqez/i.test(spoken) && H.one && !hinted.one) key = 'one';
+      var text = H[key];
       if (!text || hinted[key] || !atFoot()) return;
       hinted[key] = true;
       currentHint = text;
       note.textContent = text;
     }
 
-    // The prompter. Closed until asked for. It offers what the file expects
-    // of him at this point in the scene; taking a line only fills the box.
-    function closePrompter() {
-      if (!prompterList || prompterList.hidden) return;
-      prompterList.hidden = true;
-      if (prompterBtn) prompterBtn.setAttribute('aria-expanded', 'false');
+    // ── The pills: what the file expects of him ──────────────────────
+    // Alex ends each turn with a hidden line of three openings. It is never
+    // shown as speech; it is read here and offered under the line to answer.
+    function parsePills(raw) {
+      var m = /\[\[\s*he might\s*:\s*([^\]]*)\]\]/i.exec(raw || '');
+      if (!m) return [];
+      return m[1].split('|')
+        .map(function (s) { return s.replace(/^[\s"'“”]+|[\s"'“”]+$/g, ''); })
+        .filter(function (s) { return s && s.length <= 64; })
+        .slice(0, 3);
+    }
+    // Where her spoken words end. Anything from the first bracket on is the
+    // prompter line and is never revealed.
+    function speechEnd(buf) {
+      var k = buf.indexOf('[');
+      return (k >= 0) ? buf.slice(0, k).replace(/\s+$/, '').length : buf.length;
+    }
+
+    var offered = [];
+    function showPills(list) {
+      offered = (list && list.length) ? list : ((ENDOR.Chamber.PROMPTER || {})[standing()] || []);
+      drawPills();
+    }
+    function hidePills() { offered = []; drawPills(); }
+    // They are there when the box is empty and step aside once the reader
+    // is writing; clear the box and they come back.
+    function drawPills() {
+      if (!pills || !pillsRow) return;
+      var show = offered.length > 0 && !reply.disabled && !reply.value.trim();
+      if (show === !pills.hidden && pillsRow.childNodes.length === (show ? offered.length : 0)) return;
+      pillsRow.innerHTML = '';
+      if (show) {
+        offered.forEach(function (text) {
+          var pill = document.createElement('button');
+          pill.type = 'button';
+          pill.className = 'pill';
+          pill.textContent = text;
+          pill.addEventListener('click', function (e) { e.stopPropagation(); takePill(text); });
+          pillsRow.appendChild(pill);
+        });
+      }
+      pills.hidden = !show;
       scrollDown(true);
     }
-    function openPrompter() {
-      if (!prompterList || !prompterOpts || reply.disabled || ended) return;
-      var lines = (ENDOR.Chamber.PROMPTER || {})[standing()] || [];
-      if (!lines.length) return;
-      prompterOpts.innerHTML = '';
-      lines.forEach(function (text) {
-        var opt = document.createElement('button');
-        opt.type = 'button';
-        opt.className = 'prompter-opt';
-        opt.textContent = text;
-        opt.addEventListener('click', function (e) {
-          e.stopPropagation();
-          reply.value = text;
-          clearHint();
-          autoGrow();
-          syncSend();
-          closePrompter();
-          reply.focus();
-        });
-        prompterOpts.appendChild(opt);
-      });
-      prompterList.hidden = false;
-      if (prompterBtn) prompterBtn.setAttribute('aria-expanded', 'true');
-      scrollDown(true);   // the list took room from the log; keep her question in view
+    // Taking one only fills the box. An opening that ends in three dots is
+    // left open, the cursor after it, for the reader to finish.
+    function takePill(text) {
+      var open = /(…|\.{3})\s*$/.test(text);
+      reply.value = open ? text.replace(/\s*(…|\.{3})\s*$/, '') + ' ' : text;
+      clearHint();
+      autoGrow();
+      syncSend();
+      drawPills();
+      nudgeForgiveWindow();
+      reply.focus();
+      try { reply.setSelectionRange(reply.value.length, reply.value.length); } catch (e) {}
+    }
+
+    // ── The moment she asks to be forgiven ───────────────────────────
+    // Her last turn carries both lines, but the room holds the second.
+    // "Please forgive me." lands and the line to answer opens, with what the
+    // file expects under it. Whatever the reader begins is never sent: when
+    // they try to speak it, or when they wait too long, the release comes
+    // and their words go dark in the box. The coda's first line is about
+    // exactly this.
+    var forgiving = false;
+    var forgiveIdle = null, forgiveMax = null;
+    var afterForgive = null;
+    function openForgiveWindow() {
+      if (forgiving) return;
+      forgiving = true;
+      paintStream();
+      announce('Please forgive me.');
+      reply.value = '';
+      reply.classList.remove('unsent');
+      autoGrow();
+      setInputEnabled(true);
+      currentHint = (ENDOR.Chamber.HINTS || {}).forgive || '';
+      note.textContent = currentHint;
+      showPills((ENDOR.Chamber.PROMPTER || {}).forgive || []);
+      forgiveIdle = setTimeout(closeForgiveWindow, REDUCED ? 10000 : 14000);
+      forgiveMax = setTimeout(closeForgiveWindow, 45000);
+    }
+    // While they are writing she waits a little longer, but not forever.
+    function nudgeForgiveWindow() {
+      if (!forgiving) return;
+      if (forgiveIdle) clearTimeout(forgiveIdle);
+      forgiveIdle = setTimeout(closeForgiveWindow, 6000);
+    }
+    function closeForgiveWindow() {
+      if (!forgiving) return;
+      forgiving = false;
+      if (forgiveIdle) clearTimeout(forgiveIdle);
+      if (forgiveMax) clearTimeout(forgiveMax);
+      forgiveIdle = forgiveMax = null;
+      reply.disabled = true;
+      reply.classList.add('unsent');
+      if (sendBtn) sendBtn.disabled = true;
+      hidePills();
+      note.textContent = '';
+      var after = afterForgive; afterForgive = null;
+      if (after) { after(); return; }
+      if (stream) {
+        stream.windowDone = true;
+        if (!stream.timer && !stream.finished) pump();
+      }
     }
 
     function applyArc(text) {
@@ -874,7 +949,7 @@
       if (!ended) return;
       var row = document.querySelector('.chamber-input .input-row');
       if (row) row.style.display = 'none';
-      if (prompter) prompter.style.display = 'none';
+      hidePills();
       note.textContent = '';
       awaitingClose = true;
       if (closeBtn) {
@@ -958,15 +1033,34 @@
       note.textContent = '';
     }
 
+    // How far her spoken words may be revealed right now: up to the release
+    // line if it has arrived, otherwise up to the hidden prompter line.
+    function visibleLimit() {
+      return (stream.cut >= 0) ? stream.cut : speechEnd(stream.buf);
+    }
+
     function pump() {
       if (!stream) return;
       stream.timer = null;
-      var limit = (stream.cut >= 0) ? stream.cut : stream.buf.length;
+      if (forgiving) return;          // she is waiting on him
+      var limit = visibleLimit();
+      // Hold at "Please forgive me." If the release follows it, the room
+      // opens the line to answer before letting the release land.
+      if (!stream.windowDone) {
+        var fm = /please forgive me[.!]?/i.exec(stream.buf);
+        var f = fm ? fm.index + fm[0].length : -1;
+        if (f >= 0 && f <= limit) {
+          if (stream.shown < f) limit = f;
+          else if (stream.cut > f) { openForgiveWindow(); return; }
+          else if (!stream.done) { stream.timer = setTimeout(pump, 90); return; }
+          else stream.windowDone = true;
+        }
+      }
       if (stream.shown < limit) {
         stream.shown = nextBoundary(stream.buf, stream.shown, limit);
         paintStream();
       }
-      if (stream.shown >= limit && (stream.cut >= 0 || stream.done)) {
+      if (stream.shown >= limit && limit === visibleLimit() && (stream.cut >= 0 || stream.done)) {
         finishStream();
         return;
       }
@@ -979,21 +1073,23 @@
       if (!stream || stream.finished) return;
       stream.finished = true;
       if (stream.timer) { clearTimeout(stream.timer); stream.timer = null; }
-      var limit = (stream.cut >= 0) ? stream.cut : stream.buf.length;
+      var limit = visibleLimit();
       stream.shown = limit;
       paintStream(); // finished now, so no caret
       var shownText = stream.buf.slice(0, limit).trim();
       var fullText = stream.buf.trim();
+      var turnPills = parsePills(stream.buf);
       var releaseDetected = (stream.cut >= 0) || ENDOR.Arc.classify(fullText).release;
       announce(shownText);
-      applyArc(fullText);
+      applyArc(releaseDetected ? fullText : shownText);
       stream = null;
       if (releaseDetected) { toRelease(shownText); return; }
       busy = false;
       if (ENDOR.API.readerTurnCount() >= MAX_READER_TURNS) { forceRelease(); return; }
       setInputEnabled(true);
       note.textContent = '';
-      offerHint();
+      offerHint(shownText);
+      showPills(turnPills);
       noteIfAway();
     }
 
@@ -1017,18 +1113,41 @@
         hideThinking();
         var text = (full || '').trim().replace(/(return to baseline)$/i, '$1.');
         var cues = ENDOR.Arc.classify(text);
-        var shown = cues.release ? truncateAtRelease(text) : text;
+        var shown = cues.release ? truncateAtRelease(text) : text.slice(0, speechEnd(text));
+        var turnPills = parsePills(text);
         alexHasSpoken = true;
+        stream = null;
+        if (cues.release) {
+          // The same held breath as the spoken reveal: her plea, the open
+          // line, then the release.
+          var fm = /please forgive me[.!]?/i.exec(shown);
+          var at = fm ? fm.index + fm[0].length : -1;
+          if (at > 0 && at < shown.length) {
+            renderAlex(shown.slice(0, at));
+            applyArc(text);
+            afterForgive = function () {
+              renderAlex(shown.slice(at).trim());
+              announce(shown);
+              toRelease(shown);
+            };
+            openForgiveWindow();
+            return;
+          }
+          renderAlex(shown);
+          announce(shown);
+          applyArc(text);
+          toRelease(shown);
+          return;
+        }
         renderAlex(shown);
         announce(shown);
-        applyArc(text);
-        stream = null;
-        if (cues.release) { toRelease(shown); return; }
+        applyArc(shown);
         busy = false;
         if (ENDOR.API.readerTurnCount() >= MAX_READER_TURNS) { forceRelease(); return; }
         setInputEnabled(true);
         note.textContent = '';
-        offerHint();
+        offerHint(shown);
+        showPills(turnPills);
         noteIfAway();
         return;
       }
@@ -1109,10 +1228,8 @@
       reply.addEventListener('input', autoGrow);
       reply.addEventListener('input', syncSend);
       if (sendBtn) sendBtn.addEventListener('click', trySend);
-      if (prompterBtn) prompterBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (prompterList && prompterList.hidden) openPrompter(); else closePrompter();
-      });
+      reply.addEventListener('input', drawPills);
+      reply.addEventListener('input', nudgeForgiveWindow);
 
       // The click out at the end. The reader closes the door when ready.
       if (closeBtn) closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeOut(); });
@@ -1155,6 +1272,7 @@
         if (ended) return;
         setInputEnabled(true);
         offerHint();
+        showPills();
       }, openDelay);
     }
 
@@ -1174,6 +1292,9 @@
 
     function trySend() {
       var text = reply.value.trim();
+      // What he begins to say to her plea is never sent. Trying to speak it
+      // is what brings the release.
+      if (forgiving) { if (text) closeForgiveWindow(); return; }
       if (!text || busy || ended) return;
       reply.value = '';
       autoGrow();

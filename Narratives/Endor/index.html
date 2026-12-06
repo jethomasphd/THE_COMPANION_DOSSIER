@@ -576,20 +576,18 @@
     color:var(--ember); border-color:var(--ember-dim); transform:translateY(-1px); }
   .send-btn[disabled] { opacity:0.32; cursor:default; }
   .input-note { margin-top:0.6rem; font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); min-height:1.6em; }
-  /* The prompter: what the file expects of him. Furniture until asked for. */
-  .prompter { display:none; margin-top:0.35rem; }
-  .prompter.ready { display:block; }
-  .prompter-btn { background:none; border:none; padding:0.2rem 0; cursor:pointer; text-align:left;
-    font-family:var(--mono); font-size:0.58rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase;
-    color:var(--ember-dim); transition:color 0.4s ease; }
-  .prompter-btn .prompter-more { color:var(--ash); }
-  .prompter-btn:hover, .prompter-btn:focus-visible, .prompter-btn[aria-expanded="true"] { color:var(--ember); }
-  .prompter-list { margin-top:0.5rem; padding-left:0.9rem; border-left:1px solid var(--ember-faint); }
-  .prompter-cap { font-family:var(--mono); font-size:0.54rem; line-height:1.6; letter-spacing:0.12em; text-transform:uppercase; color:var(--ash); margin-bottom:0.35rem; }
-  .prompter-opt { display:block; width:100%; background:none; border:none; cursor:pointer; text-align:left;
-    padding:0.28rem 0; font-family:var(--mono); font-weight:300; font-size:0.8rem; line-height:1.5;
-    color:var(--bone-dim); transition:color 0.3s ease; }
-  .prompter-opt:hover, .prompter-opt:focus-visible { color:var(--ember); }
+  /* The pills: what the file expects of him. There when the box is empty,
+     gone once the reader is writing. */
+  .pills { margin-top:0.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem 0.6rem; }
+  .pills[hidden] { display:none; }
+  .pills-cap { font-family:var(--mono); font-size:0.54rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--ash); }
+  .pills-row { display:flex; flex-wrap:wrap; gap:0.4rem 0.5rem; }
+  .pill { background:rgba(201,162,39,0.04); border:1px solid var(--ember-faint); border-radius:999px; cursor:pointer;
+    padding:0.3rem 0.8rem; font-family:var(--mono); font-weight:300; font-size:0.72rem; line-height:1.4;
+    color:var(--bone-dim); transition:color 0.3s ease, border-color 0.3s ease, background 0.3s ease; }
+  .pill:hover, .pill:focus-visible { color:var(--ember); border-color:var(--ember-dim); background:rgba(201,162,39,0.09); }
+  /* What he began to say to her plea, and never sent. */
+  .reply.unsent { opacity:0.16; text-decoration:line-through; text-decoration-color:var(--ember-dim); transition:opacity 2.6s ease; }
   /* The reader closes the door themselves, so her last words and the
      release are never cut short. Revealed by JS once she is finished. */
   .chamber-close { display:none; margin:0.9rem auto 0; padding:0.4rem 0.7rem;
@@ -1229,14 +1227,11 @@
       </button>
     </div>
     <div class="input-note" id="inputNote" role="status"></div>
-    <!-- The prompter. Closed until the reader asks. What the file expects
-         of him, three lines at a time; taking one only fills the box. -->
-    <div class="prompter" id="prompter">
-      <button type="button" class="prompter-btn" id="prompterBtn" aria-expanded="false" aria-controls="prompterList">lost for words?<span class="prompter-more"> see what the file expects of you</span></button>
-      <div class="prompter-list" id="prompterList" hidden>
-        <div class="prompter-cap">the file expects one of these. take one, change it, or say otherwise.</div>
-        <div class="prompter-opts" id="prompterOpts"></div>
-      </div>
+    <!-- The pills: what the file expects of him. Three openings, written by
+         her at the end of each turn. Taking one only fills the box. -->
+    <div class="pills" id="pills" hidden>
+      <span class="pills-cap">the file expects</span>
+      <div class="pills-row" id="pillsRow"></div>
     </div>
     <button type="button" class="chamber-close" id="chamberClose">close the door<span class="arr" aria-hidden="true"> &#9674;</span></button>
   </div>

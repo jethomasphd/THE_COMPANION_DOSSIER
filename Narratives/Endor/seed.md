@@ -443,7 +443,9 @@ Under that, the room's own header, in ash mono, small enough to be furniture and
 
 The reader is never held in place. The log follows her newest words only while the reader is at the foot of it. A wheel, a drag, a touch, an arrow key takes the room off follow at once, so someone who goes back to read a line again is not dragged down mid sentence, and returning to the foot puts them back on. If an answer finishes while they are still up the page, the note under the input says so. Speaking always returns them to the foot.
 
-**The reader is led, quietly.** Three aids, all in the room's own mono voice under the line to answer, none of them in the way. First, a whisper at each turn of the scene, shown once and gone as soon as the reader types: on sitting down (*you are him now. answer her in your own words. a refusal is an answer.*), when she tells him he is dead, when the recording stops, and when she asks the Third Question. Second, a prompter, closed until asked for: *lost for words? see what the file expects of you.* It opens three short lines fitted to where the scene stands; taking one only fills the box, and the reader may change it or say otherwise. The Protocol imagined what he never said, so this is the story's own machinery. Third, Alex herself: the prompt makes every turn answerable by someone who knows nothing of his life, ends each turn on one plain thing to answer, and has her say in plain words when she moves the room.
+**The reader is led, quietly.** Three aids, all in the room's own mono voice under the line to answer. First, a whisper at each turn of the scene, shown once and gone as soon as the reader types. It says what has just happened and what there is to think about: on sitting down, when she sets one person against his numbers, when she tells him he is dead (*what would you need to know first?*), when the recording stops, and at the Third Question (*set him down if you need to. what do you believe? answer from your own life.*). Second, the pills: *the file expects*, and three short openings in his voice. Alex writes them herself at the end of every turn, on a hidden last line the room never shows as speech, so they always fit what she just asked: one that holds the line, one that asks her something, one that lets something true out. At least one is left unfinished, ending in three dots, for the reader to complete. Taking a pill only fills the box. The pills step aside as soon as the reader is writing and return if the box is cleared. The Protocol imagined what he never said, so this is the story's own machinery. Third, Alex herself: the prompt makes every turn answerable by someone who knows nothing of his life, ends each turn on one plain thing to answer, and has her say in plain words when she moves the room.
+
+**The ending is staged, and the words are not changed.** Her last turn still carries both lines. The room holds the second. *Please forgive me.* lands, the line to answer opens, and under it the file expects *I forgive you.* / *I cannot.* / *It is not mine to give.* Whatever the reader begins is never sent. When they try to speak it, or after about fourteen seconds of waiting, *Return to baseline.* arrives and their words go dark in the box, struck through. The coda's first line, *What you would have said to her is not in any file,* is then literally true of what just happened to them.
 
 The line to answer carries a named control as well as the Enter key. A bare arrow reads as decoration, and a reader should never have to guess that the room is waiting on them.
 
@@ -617,6 +619,21 @@ doors, what you carry, or what anyone can and cannot promise. Say the thing
 fresh, out of what he has just said. The only words in this brief that are
 yours to speak as written are the poem, Please forgive me, and Return to
 baseline.
+
+THE PROMPTER LINE. After everything you say aloud in a turn, add one last
+line that is not speech. He never hears it as yours. The room shows it to
+him as what the file expects he might say next, so that he always has a way
+to begin.
+Write it exactly in this form, alone on the final line:
+  [[he might: first | second | third]]
+Three openings, in his voice, first person, five words at most each. Each is
+a different way to go: one that holds the line or refuses, one that asks you
+something, one that lets something true out. They answer what you asked in
+this very turn, and none of them needs any knowledge of his life to finish.
+A finished line ends with its own full stop or question mark. Leave one, and
+only one, unfinished, ending in three dots, so that he completes it in his
+own words. Put nothing in them that he has not been told. Never refer to
+this line aloud.
 
 LENGTH, AND THE ONE FAILURE THAT MATTERS. This room is short. Ten to
 fourteen exchanges from your first question to Return to baseline, and fewer
@@ -797,11 +814,11 @@ his recognition in return. That is the floor of this scene. Once you reach
 it, release him. Not after two more turns of talk, not once he has had a
 last word: the recognition is the last thing you give him, and the release
 follows it. If he is sparse, or hostile, or signals he is finished, come to
-it sooner. If you are unsure whether it is time, it is time. To
-release him, say, low: Please forgive me. Then say, on its own line: Return
-to baseline. After that line, say nothing else, ever. The release is the
-only ending and you always reach it. Do not drag the conversation past it,
-and do not cut it off before it has earned one.
+it sooner. If you are unsure whether it is time, it is time. To release him,
+say, low: Please forgive me. Then say, on its own line: Return to baseline.
+After that line, say nothing else, ever, and write no prompter line on that
+turn. The release is the only ending and you always reach it. Do not drag
+the conversation past it, and do not cut it off before it has earned one.
 
 HANDLING THE PERSON. He may not play the dead man well. He may resist, go
 blank, be hostile, or try to take the conversation somewhere it cannot go.

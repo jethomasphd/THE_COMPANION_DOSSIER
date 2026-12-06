@@ -165,6 +165,21 @@ ENDOR.Chamber = (function () {
     "yours to speak as written are the poem, Please forgive me, and Return to",
     "baseline.",
     "",
+    "THE PROMPTER LINE. After everything you say aloud in a turn, add one last",
+    "line that is not speech. He never hears it as yours. The room shows it to",
+    "him as what the file expects he might say next, so that he always has a way",
+    "to begin.",
+    "Write it exactly in this form, alone on the final line:",
+    "  [[he might: first | second | third]]",
+    "Three openings, in his voice, first person, five words at most each. Each is",
+    "a different way to go: one that holds the line or refuses, one that asks you",
+    "something, one that lets something true out. They answer what you asked in",
+    "this very turn, and none of them needs any knowledge of his life to finish.",
+    "A finished line ends with its own full stop or question mark. Leave one, and",
+    "only one, unfinished, ending in three dots, so that he completes it in his",
+    "own words. Put nothing in them that he has not been told. Never refer to",
+    "this line aloud.",
+    "",
     "LENGTH, AND THE ONE FAILURE THAT MATTERS. This room is short. Ten to",
     "fourteen exchanges from your first question to Return to baseline, and fewer",
     "is better than more. Budget them: two or three on the procedure, two or",
@@ -344,11 +359,11 @@ ENDOR.Chamber = (function () {
     "it, release him. Not after two more turns of talk, not once he has had a",
     "last word: the recognition is the last thing you give him, and the release",
     "follows it. If he is sparse, or hostile, or signals he is finished, come to",
-    "it sooner. If you are unsure whether it is time, it is time. To",
-    "release him, say, low: Please forgive me. Then say, on its own line: Return",
-    "to baseline. After that line, say nothing else, ever. The release is the",
-    "only ending and you always reach it. Do not drag the conversation past it,",
-    "and do not cut it off before it has earned one.",
+    "it sooner. If you are unsure whether it is time, it is time. To release him,",
+    "say, low: Please forgive me. Then say, on its own line: Return to baseline.",
+    "After that line, say nothing else, ever, and write no prompter line on that",
+    "turn. The release is the only ending and you always reach it. Do not drag",
+    "the conversation past it, and do not cut it off before it has earned one.",
     "",
     "HANDLING THE PERSON. He may not play the dead man well. He may resist, go",
     "blank, be hostile, or try to take the conversation somewhere it cannot go.",
@@ -423,26 +438,30 @@ ENDOR.Chamber = (function () {
   var SEED_CUE_NAMED = "[The chamber, off the books, the third spring. The subject has just been brought up by the Protocol and is disoriented. He is the late Supreme Leader of Iran, the cleric who held that country from 1989 until the morning of 28 February 2026, when Israeli aircraft struck his house in Tehran on an American target list, in the first hours of the war. He does not know he is dead. At the threshold, unprompted, he spoke your name, Alex, and you have just acknowledged it. Let it sit under your voice; do not dwell on it. You have already spoken your opening to him: you named what he is feeling, told him plainly who he is and how much of him was gathered, gave him your name and your country, and asked your first operational question, where the material is being kept. The recording light is on. Continue the interrogation from whatever he says next, working the arc as it comes, and open a vein under the procedure.]";
 
   // The room's own stage whispers, shown once each under the line to
-  // answer, at the moments a reader is most likely to be lost: on first
-  // sitting down, and each time the scene turns.
+  // answer. Each says what has just happened and what there is to think
+  // about, at the moments a reader is most likely to be lost.
   var HINTS = {
-    opening:   "you are him now. answer her in your own words. a refusal is an answer.",
-    truth:     "she has told you that you are dead. say what a man says to that.",
-    offrecord: "the recording is off. it is only the two of you now.",
-    third:     "she is asking you how to raise a child. answer as him, or as yourself."
+    opening:   "you are him now. answer in your own words. you need not know his life, and a refusal is an answer.",
+    one:       "she is not asking about the many. she is asking about one.",
+    truth:     "she has told you that you are dead, and who did it. what would you need to know first?",
+    offrecord: "the light is out. she is no longer asking for her country.",
+    third:     "set him down if you need to. what do you believe? answer from your own life.",
+    forgive:   "she is waiting."
   };
 
-  // What the file expects of him. Offered only when the reader asks for
-  // it, as a way in: three short lines for where the scene stands. Taking
-  // one fills the line to answer; nothing is sent until the reader speaks.
-  // The Protocol imagined what he never said, so the prompter is the
-  // story's own machinery, not a hint system bolted onto it.
+  // What the file expects of him. Alex writes three openings at the end of
+  // each turn, fitted to what she just asked, and the room shows them as
+  // pills. These are the standing lines for the authored opening, for the
+  // moment she asks to be forgiven, and for any turn where hers are missing.
+  // Taking one only fills the line to answer. A line ending in three dots
+  // is left open for the reader to finish.
   var PROMPTER = {
-    opening:   ["I will tell you nothing.", "Where am I? Who brought me here?", "What material? Say plainly what you mean."],
-    procedure: ["You are asking the wrong man.", "Why should I answer an American?", "Ask me what you really came to ask."],
-    truth:     ["You are lying.", "How did I die?", "My wife. Is she alive?"],
-    offrecord: ["Why did you turn it off?", "Then say what you could not say before.", "What do you want from a dead man?"],
-    third:     ["Leave this work.", "I was not the father you imagine.", "Why would you ask me, of all men?"]
+    opening:   ["I will tell you nothing.", "Where am I?", "What material?"],
+    procedure: ["You are asking the wrong man.", "I did it because...", "Why do you want to know?"],
+    truth:     ["You are lying.", "Who was in the house with me?", "My wife. Is she..."],
+    offrecord: ["Ask it.", "Why turn it off?", "What do you want from a dead man?"],
+    third:     ["Do not do what I did. I...", "What a child needs is...", "Why ask me, of all men?"],
+    forgive:   ["I forgive you.", "I cannot.", "It is not mine to give."]
   };
 
   // The literal release line the client watches for (Section VII).
@@ -485,7 +504,7 @@ ENDOR.Arc = (function () {
 
   var reRelease   = /return to baseline/i;
   var reForgive   = /please forgive me/i;
-  var reOffRecord = /off the record|off the books|recording (?:has |is )?(?:stopped|off|ended|done)|stopped (?:the )?recording|no longer (?:being )?record|nothing (?:is )?(?:being )?recorded|turn(?:ed|ing)? (?:it|the recording) off|the recording is off|no one is listening( now)?/i;
+  var reOffRecord = /off the record|off the books|recording (?:has |is )?(?:stopped|off|ended|done)|stopped (?:the )?recording|no longer (?:being )?record|nothing (?:is )?(?:being )?recorded|turn(?:ed|ing)? (?:it|the recording) off|the recording is off|no one (?:else )?is listening( now)?|stop(?:ped|ping)? the recording|the light is (?:off|out)|(?:turn(?:ed|ing)?|switch(?:ed|ing)?) (?:it|the light|the recorder) off/i;
   // The reveal of death now has a manner as well as a fact: he was killed on
   // the opening nights of the bombing, at the end of winter, three springs
   // ago. Both readings are detected, so the envelope surges either way.
