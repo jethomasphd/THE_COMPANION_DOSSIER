@@ -9,7 +9,7 @@
  * Do not rewrite history: past dispatches are the log. Only append.
  */
 window.VIGIL_COMMENTARY = {
-  updated: "2026-10-30",
+  updated: "2026-12-11",
   entries: [
     { date: "2026-01-09", tag: "FIRST WATCH",
       text: "The vigil opens. Five trading days in and the doctrine already holds the front — +2.1 to the index's +1.6. Early, yes. But the tower has a rule about leads taken quietly: they tend to be kept.",
@@ -181,6 +181,30 @@ window.VIGIL_COMMENTARY = {
 
     { date: "2026-10-30", tag: "WORST SINCE 1974",
       text: "Wednesday the Fed held, 10–2, both dissents for a hike, and the lead thinned to one-hundredth of a point. Friday, Intel — an Engine since August — had its worst day since 1974, down 29% on weak guidance, and cost the doctrine 0.84 of a point by itself. The gold line still fell half as far as the index. Brent near $117. Gap: 1.70, the widest Friday lead since July.",
-      tape: "REP +13.18 · SPY +11.48 · GAP +1.70" }
+      tape: "REP +13.18 · SPY +11.48 · GAP +1.70" },
+
+    { date: "2026-11-06", tag: "THE FLIP",
+      text: "Tuesday, Democrats took both chambers. Thursday, the index took its worst beating since April 2025 — −4.4 in a session, chips −12 — as the Street priced a Congress that might slow the data-center buildout. The chip gate bled: TSM −10.8, Intel −10.3, ASML −9.3. Still, the doctrine lost 1.06 on the week to the index's 2.70. Gap: 3.58, the widest Friday lead since July.",
+      tape: "REP +12.05 · SPY +8.47 · GAP +3.58" },
+
+    { date: "2026-11-13", tag: "KEY-PERSON RISK",
+      text: "Qatar carried an Iranian proposal to the White House, Brent slid from $112 toward $92, and the index bounced 2.59. Then Thursday: Jensen Huang, architect of the AI boom, resigned over affairs — one with a suspected Chinese spy. Nvidia fell 13% intraday. The Committee withheld NVDA in August and again in October. Not for this reason. The tower will take it anyway. Gap: 3.21.",
+      tape: "REP +14.49 · SPY +11.28 · GAP +3.21" },
+
+    { date: "2026-11-20", tag: "CORRECTION",
+      text: "Seven straight red sessions. Nvidia, headless, fell 23%; Anthropic's record IPO priced into the slide; UnitedHealth lost a sixth on Medicare audits; the VIX touched 40; Hormuz stayed shut. The index fell 8.56 — its worst week since April 2025 — and closed in correction, its whole year shrunk to +1.76. The doctrine fell 4.74, Tyson Foods +10.7 inside it. Gap: 7.31, the widest since April.",
+      tape: "REP +9.07 · SPY +1.76 · GAP +7.31" },
+
+    { date: "2026-11-27", tag: "THE RESTORATION",
+      text: "Eleven days after resigning, Huang was reinstated. Monday: Nvidia +31%, the index +4.7, its best day since April 2025 — a market resurrected by one man's return to the job he quit. The holiday week: index +5.58, doctrine +3.25. Meanwhile, on the 22nd, one ship transited Hormuz, against 85 a day before the war. Gap: 5.16.",
+      tape: "REP +12.61 · SPY +7.44 · GAP +5.16" },
+
+    { date: "2026-12-04", tag: "FITNESS TO LEAD",
+      text: "November closed as the index's worst since 2008; Monday, a third tanker hit a mine in the Strait. Thursday, Senate Banking grilled Huang on his fitness to lead. Microsoft — a Choke Point — had its worst week since 2020, −8.7 on an Outlook outage and stalling OpenAI sales. The index went nowhere, −0.03; the doctrine added 0.59, Williams +8.9. Gap: 5.86.",
+      tape: "REP +13.27 · SPY +7.41 · GAP +5.86" },
+
+    { date: "2026-12-10", tag: "ONE DOLLAR",
+      text: "Tuesday, the DOJ indicted a Megaspeed smuggling ring. Wednesday, Nvidia cut Huang's salary to $1 and the Fed hiked again, 12–0. Thursday, Huang told House Intelligence his affair reflected \"poor judgment about security,\" core inflation hit a 14-month high, and the Dow shed 1,587. Caterpillar, an Engine, fell 7.8 when an Anthropic-bound data center paused. The House voted to rein in the war; Brent sank toward $89. Week to Thursday: doctrine −2.46, index −3.38. Gap: 6.70.",
+      tape: "REP +10.48 · SPY +3.78 · GAP +6.70" }
   ]
 };
